@@ -3,899 +3,537 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Daon 321 · 2027 예산안 수정안 생사 판독기</title>
+<title>2027 예산안 결과 확인 · Daon 321 (HWP 원본 기준)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Fira+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    /* UI/UX Pro Max — Dark Mode (OLED) Design Tokens */
-    --color-background: #020617;
-    --color-primary: #0F172A;
-    --color-secondary: #1E293B;
-    --color-card: #0E1223;
-    --color-muted: #1A1E2F;
-    --color-hover: #232A40;
-    --color-foreground: #F8FAFC;
-    --color-secondary-fg: #CBD5E1;
-    --color-muted-foreground: #94A3B8;
-    --color-border: #334155;
-    --color-border-subtle: rgba(148, 163, 184, 0.2);
+    --bg: #020617;
+    --surface: #0E1223;
+    --primary: #0F172A;
+    --muted: #1A1E2F;
+    --hover: #232B42;
+    --fg: #F8FAFC;
+    --fg-2: #CBD5E1;
+    --fg-3: #94A3B8;
+    --border: #334155;
+    --border-soft: rgba(148, 163, 184, 0.18);
 
-    /* Semantic Status Tokens (>= 4.5:1 text contrast on card/surface) */
-    --color-accent: #22C55E;
-    --color-on-accent: #052E16;
-    --color-accent-fg: #4ADE80;
-    --color-accent-bg: rgba(34, 197, 94, 0.14);
-    --color-accent-border: rgba(34, 197, 94, 0.42);
+    --pass: #22C55E;
+    --pass-fg: #4ADE80;
+    --pass-bg: rgba(34, 197, 94, 0.14);
+    --pass-bd: rgba(34, 197, 94, 0.42);
 
-    --color-warning: #F59E0B;
-    --color-warning-fg: #FCD34D;
-    --color-warning-bg: rgba(245, 158, 11, 0.14);
-    --color-warning-border: rgba(245, 158, 11, 0.42);
+    --partial: #F59E0B;
+    --partial-fg: #FCD34D;
+    --partial-bg: rgba(245, 158, 11, 0.14);
+    --partial-bd: rgba(245, 158, 11, 0.42);
 
-    --color-destructive: #EF4444;
-    --color-destructive-fg: #FCA5A5;
-    --color-destructive-bg: rgba(239, 68, 68, 0.14);
-    --color-destructive-border: rgba(239, 68, 68, 0.42);
+    --fail: #EF4444;
+    --fail-fg: #FCA5A5;
+    --fail-bg: rgba(239, 68, 68, 0.14);
+    --fail-bd: rgba(239, 68, 68, 0.42);
 
-    --color-info: #38BDF8;
-    --color-info-fg: #7DD3FC;
-    --color-info-bg: rgba(56, 189, 248, 0.14);
-    --color-info-border: rgba(56, 189, 248, 0.42);
+    --info: #38BDF8;
+    --info-fg: #7DD3FC;
+    --info-bg: rgba(56, 189, 248, 0.14);
+    --info-bd: rgba(56, 189, 248, 0.42);
 
-    --color-honam-fg: #FDA4AF;
-    --color-honam-bg: rgba(244, 63, 94, 0.15);
+    --ring: #FFFFFF;
+    --mark-bg: rgba(250, 204, 21, 0.30);
+    --mark-fg: #FEF08A;
 
-    --color-ring: #FFFFFF;
-    --color-mark-bg: rgba(250, 204, 21, 0.28);
-    --color-mark-fg: #FEF08A;
-
-    /* Typography & Spacing Rhythm (Density 7/10) */
-    --font-sans: "Fira Sans", "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: "Fira Code", ui-monospace, "Cascadia Code", Consolas, monospace;
-    --space-1: 4px;
-    --space-2: 8px;
-    --space-3: 12px;
-    --space-4: 16px;
-    --space-5: 20px;
-    --space-6: 24px;
-    --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 14px;
-    --sticky-offset: 172px;
-    --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --font: "Fira Sans", "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: "Fira Code", ui-monospace, Consolas, monospace;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   [data-theme="light"] {
-    --color-background: #F8FAFC;
-    --color-primary: #FFFFFF;
-    --color-secondary: #F1F5F9;
-    --color-card: #FFFFFF;
-    --color-muted: #F1F5F9;
-    --color-hover: #E2E8F0;
-    --color-foreground: #0F172A;
-    --color-secondary-fg: #334155;
-    --color-muted-foreground: #475569;
-    --color-border: #CBD5E1;
-    --color-border-subtle: #E2E8F0;
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --primary: #FFFFFF;
+    --muted: #F1F5F9;
+    --hover: #E2E8F0;
+    --fg: #0F172A;
+    --fg-2: #334155;
+    --fg-3: #475569;
+    --border: #CBD5E1;
+    --border-soft: #E2E8F0;
 
-    --color-accent: #16A34A;
-    --color-on-accent: #FFFFFF;
-    --color-accent-fg: #15803D;
-    --color-accent-bg: #DCFCE7;
-    --color-accent-border: #86EFAC;
+    --pass: #16A34A;
+    --pass-fg: #15803D;
+    --pass-bg: #DCFCE7;
+    --pass-bd: #86EFAC;
 
-    --color-warning: #D97706;
-    --color-warning-fg: #B45309;
-    --color-warning-bg: #FEF3C7;
-    --color-warning-border: #FCD34D;
+    --partial: #D97706;
+    --partial-fg: #B45309;
+    --partial-bg: #FEF3C7;
+    --partial-bd: #FCD34D;
 
-    --color-destructive: #DC2626;
-    --color-destructive-fg: #B91C1C;
-    --color-destructive-bg: #FEE2E2;
-    --color-destructive-border: #FCA5A5;
+    --fail: #DC2626;
+    --fail-fg: #B91C1C;
+    --fail-bg: #FEE2E2;
+    --fail-bd: #FCA5A5;
 
-    --color-info: #0284C7;
-    --color-info-fg: #0369A1;
-    --color-info-bg: #E0F2FE;
-    --color-info-border: #7DD3FC;
+    --info: #0284C7;
+    --info-fg: #0369A1;
+    --info-bg: #E0F2FE;
+    --info-bd: #7DD3FC;
 
-    --color-honam-fg: #BE123C;
-    --color-honam-bg: #FFE4E6;
-
-    --color-ring: #0F172A;
-    --color-mark-bg: #FEF08A;
-    --color-mark-fg: #713F12;
+    --ring: #0F172A;
+    --mark-bg: #FEF08A;
+    --mark-fg: #713F12;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html {
-    font-size: 16px;
-    scroll-padding-top: var(--sticky-offset);
-    background: var(--color-background);
-    color: var(--color-foreground);
-  }
+  html { font-size: 16px; scroll-padding-top: 150px; background: var(--bg); color: var(--fg); }
   body {
-    margin: 0;
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.5;
-    background: var(--color-background);
-    color: var(--color-foreground);
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    margin: 0; font-family: var(--font); font-size: 0.9375rem; line-height: 1.5;
+    background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .ic { width: 16px; height: 16px; flex: 0 0 auto; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+  .wrap {
+    max-width: 1480px; margin: 0 auto;
+    padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(64px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   }
 
-  /* Focus Appearance (WCAG 2.2 AA/AAA — 2px solid + 2px offset) */
-  :focus-visible {
-    outline: 2px solid var(--color-ring);
-    outline-offset: 2px;
+  /* Compact Single-Row Header */
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--border-soft); margin-bottom: 16px;
   }
-  .sr-only {
-    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  .brand h1 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hwp-tag {
+    font-family: var(--mono); font-size: 0.75rem; font-weight: 600; padding: 2px 8px;
+    border-radius: 999px; background: var(--pass-bg); color: var(--pass-fg); border: 1px solid var(--pass-bd);
   }
-  .skip-link {
-    position: absolute; left: -9999px; top: 8px; z-index: 100;
-    background: var(--color-accent); color: var(--color-on-accent);
-    padding: 10px 16px; border-radius: var(--radius-sm); font-weight: 700; text-decoration: none;
-  }
-  .skip-link:focus { left: 16px; }
+  .brand p { margin: 3px 0 0; font-size: 0.8125rem; color: var(--fg-3); }
+  .head-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-  /* Icon system — uniform 1.75px stroke SVG */
-  .ic {
-    width: 18px; height: 18px; flex: 0 0 auto;
-    stroke: currentColor; fill: none; stroke-width: 1.75;
-    stroke-linecap: round; stroke-linejoin: round;
-  }
-  .ic-sm { width: 15px; height: 15px; }
-  .ic-lg { width: 20px; height: 20px; }
-
-  .container {
-    max-width: 1360px;
-    margin: 0 auto;
-    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(72px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-  }
-
-  /* Header */
-  .topbar {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-    gap: var(--space-4); padding-bottom: var(--space-4);
-    border-bottom: 1px solid var(--color-border-subtle);
-    margin-bottom: var(--space-5);
-  }
-  .brand-group { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .brand-mark {
-    width: 34px; height: 34px; border-radius: 9px;
-    background: var(--color-accent-bg); border: 1px solid var(--color-accent-border);
-    color: var(--color-accent-fg); display: inline-flex; align-items: center; justify-content: center;
-  }
-  h1.title {
-    margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em;
-    line-height: 1.3;
-  }
-  .ver-pill {
-    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
-    padding: 3px 9px; border-radius: 999px; white-space: nowrap;
-    background: var(--color-info-bg); color: var(--color-info-fg);
-    border: 1px solid var(--color-info-border);
-  }
-  .subtitle {
-    margin: 0; font-size: 0.875rem; color: var(--color-muted-foreground);
-  }
-
-  .header-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
-
-  /* Buttons — >= 44px touch targets, stable state transitions */
   .btn {
-    min-height: 44px; padding: 0 14px;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-border);
-    background: var(--color-primary); color: var(--color-foreground);
-    font-family: inherit; font-size: 0.875rem; font-weight: 600;
-    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 40px; padding: 0 13px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--primary); color: var(--fg);
+    font-family: inherit; font-size: 0.8125rem; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     cursor: pointer; text-decoration: none; white-space: nowrap;
-    transition: background-color 160ms var(--ease-ui), border-color 160ms var(--ease-ui), color 160ms var(--ease-ui);
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
   }
-  .btn:hover { background: var(--color-hover); border-color: var(--color-muted-foreground); }
-  .btn:active { opacity: 0.88; }
-  .btn-primary {
-    background: var(--color-accent); color: var(--color-on-accent);
-    border-color: var(--color-accent);
-  }
-  .btn-primary:hover { filter: brightness(1.06); background: var(--color-accent); border-color: var(--color-accent); }
-  .btn-icon { width: 44px; padding: 0; }
-  .btn-sm { min-height: 40px; padding: 0 12px; font-size: 0.8125rem; }
+  .btn:hover { background: var(--hover); }
+  .btn-primary { background: var(--pass); border-color: var(--pass); color: #052E16; }
+  .btn-primary:hover { filter: brightness(1.06); background: var(--pass); }
+  .btn-icon { width: 40px; padding: 0; }
 
-  /* Executive Scoreboard Bento */
-  .kpi-grid {
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: var(--space-3); margin-bottom: var(--space-3);
+  /* Simple Control Box */
+  .controls {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px; margin-bottom: 14px; position: sticky; top: 8px; z-index: 25;
+    box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45);
   }
-  .kpi-card {
-    appearance: none; text-align: left; width: 100%;
-    min-height: 92px; padding: 14px 16px;
-    background: var(--color-card); border: 1px solid var(--color-border-subtle);
-    border-radius: var(--radius-lg); color: var(--color-foreground);
-    cursor: pointer; font-family: inherit;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
-    transition: background-color 160ms var(--ease-ui), border-color 160ms var(--ease-ui);
-  }
-  .kpi-card:hover { background: var(--color-muted); border-color: var(--color-border); }
-  .kpi-card[aria-pressed="true"] {
-    background: var(--color-muted);
-    border-color: var(--color-accent);
-    box-shadow: inset 0 0 0 1px var(--color-accent);
-  }
-  .kpi-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    font-size: 0.8125rem; font-weight: 600; color: var(--color-secondary-fg);
-  }
-  .kpi-val {
-    font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700;
-    font-variant-numeric: tabular-nums; line-height: 1.15; letter-spacing: -0.02em;
-  }
-  .kpi-sub { font-size: 0.75rem; color: var(--color-muted-foreground); }
+  [data-theme="light"] .controls { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); }
 
-  /* Proportional Survival Ratio Strip */
-  .ratio-card {
-    background: var(--color-card); border: 1px solid var(--color-border-subtle);
-    border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: var(--space-4);
-    display: flex; flex-direction: column; gap: 8px;
-  }
-  .ratio-head {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-    font-size: 0.8125rem;
-  }
-  .ratio-title { font-weight: 600; color: var(--color-secondary-fg); display: inline-flex; align-items: center; gap: 6px; }
-  .ratio-nums { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-muted-foreground); }
-  .ratio-bar {
-    height: 10px; width: 100%; border-radius: 999px; overflow: hidden;
-    display: flex; background: var(--color-muted); gap: 2px;
-  }
-  .ratio-seg { height: 100%; transition: width 320ms var(--ease-ui); }
-  .ratio-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.75rem; color: var(--color-secondary-fg); }
-  .leg-item { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
-  .leg-dot { width: 9px; height: 9px; border-radius: 2px; flex: 0 0 auto; }
-
-  /* Sticky Search & Filter Command Bar */
-  .command-bar {
-    position: sticky; top: 8px; z-index: 30;
-    background: var(--color-card); border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg); padding: 14px 16px;
-    margin-bottom: var(--space-4);
-    box-shadow: 0 12px 32px rgba(2, 6, 23, 0.55);
-  }
-  [data-theme="light"] .command-bar { box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); }
-
-  .controls-grid {
-    display: grid; grid-template-columns: minmax(260px, 1.8fr) minmax(170px, 0.75fr) minmax(170px, 0.75fr) minmax(140px, 0.6fr) auto;
-    gap: var(--space-2); align-items: end;
-  }
-  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-  .field label {
-    font-size: 0.75rem; font-weight: 600; color: var(--color-secondary-fg);
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  }
-  .kbd {
-    font-family: var(--font-mono); font-size: 0.6875rem; padding: 1px 5px;
-    border-radius: 4px; border: 1px solid var(--color-border);
-    background: var(--color-muted); color: var(--color-muted-foreground);
-  }
-  .input-wrap { position: relative; display: flex; align-items: center; }
-  .input-icon {
-    position: absolute; left: 13px; color: var(--color-muted-foreground); pointer-events: none;
-    display: inline-flex;
-  }
+  .search-line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .search-box-wrap { flex: 1; min-width: 240px; position: relative; display: flex; align-items: center; }
+  .search-ic { position: absolute; left: 13px; color: var(--fg-3); pointer-events: none; display: inline-flex; }
   .search-input {
-    width: 100%; height: 44px; padding: 0 42px 0 40px;
-    border-radius: var(--radius-md);
-    border: 1.5px solid var(--color-border);
-    background: var(--color-background); color: var(--color-foreground);
+    width: 100%; height: 44px; padding: 0 40px 0 38px; border-radius: 9px;
+    border: 1.5px solid var(--border); background: var(--bg); color: var(--fg);
     font-family: inherit; font-size: 0.9375rem; font-weight: 500;
-    transition: border-color 160ms var(--ease-ui);
   }
-  .search-input::placeholder { color: var(--color-muted-foreground); }
-  .search-input:focus { border-color: var(--color-info); }
+  .search-input::placeholder { color: var(--fg-3); }
+  .search-input:focus { border-color: var(--info); }
   .clear-btn {
-    position: absolute; right: 4px; width: 36px; height: 36px;
-    border-radius: 8px; border: none; background: transparent;
-    color: var(--color-muted-foreground); cursor: pointer;
-    display: none; align-items: center; justify-content: center;
+    position: absolute; right: 4px; width: 36px; height: 36px; border: none; background: transparent;
+    color: var(--fg-3); cursor: pointer; border-radius: 7px; display: none; align-items: center; justify-content: center;
   }
-  .clear-btn:hover { background: var(--color-muted); color: var(--color-foreground); }
+  .clear-btn:hover { background: var(--muted); color: var(--fg); }
 
-  select.ctrl-select {
-    width: 100%; height: 44px; padding: 0 10px;
-    border-radius: var(--radius-md); border: 1.5px solid var(--color-border);
-    background: var(--color-background); color: var(--color-foreground);
-    font-family: inherit; font-size: 0.875rem; cursor: pointer;
-  }
-
-  /* Quick Tag Row & Filter Chips */
-  .quick-bar {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-    margin-top: var(--space-3);
-  }
-  .quick-label { font-size: 0.75rem; font-weight: 600; color: var(--color-muted-foreground); margin-right: 4px; }
-  .qbtn {
-    min-height: 32px; padding: 0 10px; border-radius: var(--radius-sm);
-    border: 1px solid var(--color-border-subtle); background: var(--color-muted);
-    color: var(--color-secondary-fg); font-family: inherit; font-size: 0.75rem; font-weight: 500;
-    cursor: pointer; white-space: nowrap;
-    transition: background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui), color 150ms var(--ease-ui);
-  }
-  .qbtn:hover { background: var(--color-hover); border-color: var(--color-info-border); color: var(--color-foreground); }
-
-  .chip-row {
-    display: flex; flex-wrap: wrap; gap: 6px;
-    margin-top: var(--space-3); padding-top: var(--space-3);
-    border-top: 1px solid var(--color-border-subtle);
-  }
-  .chip {
-    min-height: 38px; padding: 0 12px; border-radius: 999px;
-    border: 1px solid var(--color-border-subtle); background: var(--color-primary);
-    color: var(--color-secondary-fg); font-family: inherit; font-size: 0.8125rem; font-weight: 600;
-    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
-    cursor: pointer;
-    transition: background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui), color 150ms var(--ease-ui);
-  }
-  .chip:hover { background: var(--color-hover); border-color: var(--color-border); color: var(--color-foreground); }
-  .chip[aria-pressed="true"] {
-    background: var(--color-info-bg); border-color: var(--color-info); color: var(--color-info-fg);
-  }
-  .chip .cnt {
-    font-family: var(--font-mono); font-size: 0.75rem; opacity: 0.85;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Toolbar above results */
-  .results-bar {
+  /* 4 Simple Group Tabs */
+  .tabs-bar {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-    gap: var(--space-3); margin-bottom: var(--space-3);
+    gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-soft);
   }
-  .results-meta { font-size: 0.875rem; color: var(--color-secondary-fg); }
-  .results-meta strong { color: var(--color-foreground); font-family: var(--font-mono); }
-  .view-toggle {
-    display: inline-flex; border: 1px solid var(--color-border); border-radius: var(--radius-md);
-    overflow: hidden; background: var(--color-primary);
+  .tab-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab-btn {
+    min-height: 38px; padding: 0 13px; border-radius: 999px;
+    border: 1px solid var(--border-soft); background: var(--primary); color: var(--fg-2);
+    font-family: inherit; font-size: 0.8125rem; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
   }
-  .view-toggle button {
-    min-height: 38px; padding: 0 12px; border: none; background: transparent;
-    color: var(--color-muted-foreground); font-family: inherit; font-size: 0.8125rem; font-weight: 600;
-    display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-  }
-  .view-toggle button[aria-pressed="true"] {
-    background: var(--color-muted); color: var(--color-foreground);
-  }
+  .tab-btn:hover { background: var(--hover); color: var(--fg); }
+  .tab-btn[aria-pressed="true"] { background: var(--info-bg); border-color: var(--info); color: var(--info-fg); }
+  .tab-btn .n { font-family: var(--mono); font-size: 0.75rem; opacity: 0.85; }
 
-  /* Cards View */
-  .card-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
-    gap: var(--space-3);
-  }
-  .item-card {
-    background: var(--color-card); border: 1px solid var(--color-border-subtle);
-    border-left: 4px solid var(--color-border);
-    border-radius: var(--radius-lg); padding: 15px 16px;
-    display: flex; flex-direction: column; gap: 10px;
-    transition: border-color 160ms var(--ease-ui), background-color 160ms var(--ease-ui);
-  }
-  .item-card:hover { border-color: var(--color-border); }
-  .item-card.st-SURVIVED { border-left-color: var(--color-accent); }
-  .item-card.st-PARTIAL { border-left-color: var(--color-warning); }
-  .item-card.st-CUT, .item-card.st-DEAD { border-left-color: var(--color-destructive); }
-  .item-card.st-POLICY { border-left-color: var(--color-muted-foreground); }
-
-  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .proj-title {
-    font-size: 0.96875rem; font-weight: 700; line-height: 1.4;
-    word-break: keep-all; min-width: 0; color: var(--color-foreground);
-  }
-  .code-badge {
-    display: inline-block; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
-    padding: 1px 6px; margin-left: 5px; border-radius: 4px; vertical-align: middle;
-    background: var(--color-muted); border: 1px solid var(--color-border-subtle); color: var(--color-info-fg);
-    white-space: nowrap;
-  }
-  .status-pill {
+  /* Status filter pills */
+  .pf-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pf-btn {
+    min-height: 36px; padding: 0 11px; border-radius: 8px;
+    border: 1px solid var(--border-soft); background: var(--muted); color: var(--fg-2);
+    font-family: inherit; font-size: 0.78125rem; font-weight: 600; cursor: pointer; white-space: nowrap;
     display: inline-flex; align-items: center; gap: 5px;
-    padding: 4px 10px; border-radius: 999px;
-    font-size: 0.75rem; font-weight: 700; white-space: nowrap; flex: 0 0 auto;
-    border: 1px solid transparent; font-variant-numeric: tabular-nums;
   }
-  .status-pill.st-SURVIVED { background: var(--color-accent-bg); color: var(--color-accent-fg); border-color: var(--color-accent-border); }
-  .status-pill.st-PARTIAL { background: var(--color-warning-bg); color: var(--color-warning-fg); border-color: var(--color-warning-border); }
-  .status-pill.st-CUT, .status-pill.st-DEAD { background: var(--color-destructive-bg); color: var(--color-destructive-fg); border-color: var(--color-destructive-border); }
-  .status-pill.st-POLICY { background: var(--color-muted); color: var(--color-secondary-fg); border-color: var(--color-border); }
+  .pf-btn:hover { background: var(--hover); color: var(--fg); }
+  .pf-btn[aria-pressed="true"] { border-color: var(--fg); color: var(--fg); background: var(--hover); }
+  .pf-btn.pass[aria-pressed="true"] { background: var(--pass-bg); border-color: var(--pass); color: var(--pass-fg); }
+  .pf-btn.partial[aria-pressed="true"] { background: var(--partial-bg); border-color: var(--partial); color: var(--partial-fg); }
+  .pf-btn.fail[aria-pressed="true"] { background: var(--fail-bg); border-color: var(--fail); color: var(--fail-fg); }
 
-  .meta-line {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-    font-size: 0.8125rem; color: var(--color-secondary-fg);
+  .summary-strip {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    margin: 0 2px 10px; font-size: 0.8125rem; color: var(--fg-2);
   }
-  .pill-tag {
-    font-size: 0.75rem; font-weight: 600; padding: 2px 7px; border-radius: 5px;
-    white-space: nowrap; background: var(--color-muted); color: var(--color-secondary-fg);
-    border: 1px solid var(--color-border-subtle);
-  }
-  .pill-tag.office { background: var(--color-info-bg); color: var(--color-info-fg); border-color: var(--color-info-border); }
-  .pill-tag.honam { background: var(--color-honam-bg); color: var(--color-honam-fg); border-color: transparent; }
+  .summary-strip strong { color: var(--fg); font-family: var(--mono); }
 
-  .amount-strip {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-    background: var(--color-muted); border: 1px solid var(--color-border-subtle);
-    border-radius: var(--radius-md); padding: 9px 12px;
+  /* CLEAN 10-COLUMN TABLE (Desktop Default) */
+  .table-shell {
+    background: var(--surface); border: 1px solid var(--border-soft); border-radius: 12px;
+    overflow-x: auto;
   }
-  .amt-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .amt-lbl { font-size: 0.75rem; color: var(--color-muted-foreground); font-weight: 500; }
-  .amt-val { font-family: var(--font-mono); font-size: 0.875rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-  .amt-val.pos { color: var(--color-accent-fg); }
-  .amt-val.neg { color: var(--color-destructive-fg); }
-  .amt-val.warn { color: var(--color-warning-fg); }
+  table.btable { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.84375rem; }
+  table.btable th {
+    background: var(--muted); color: var(--fg-2); font-size: 0.75rem; font-weight: 700;
+    padding: 11px 10px; border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  table.btable td {
+    padding: 11px 10px; border-bottom: 1px solid var(--border-soft); vertical-align: top; color: var(--fg);
+  }
+  table.btable tbody tr:hover td { background: var(--muted); }
+  .col-proj { min-width: 240px; max-width: 340px; }
+  .proj-name { font-weight: 700; color: var(--fg); line-height: 1.4; word-break: keep-all; }
+  .proj-sub { font-size: 0.75rem; color: var(--fg-3); margin-top: 3px; line-height: 1.4; }
+  .code-chip {
+    display: inline-block; font-family: var(--mono); font-size: 0.7rem; padding: 1px 5px;
+    margin-left: 4px; border-radius: 4px; background: var(--muted); color: var(--info-fg);
+    border: 1px solid var(--border-soft); white-space: nowrap;
+  }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 0.8125rem; }
+  .amt-pos { color: var(--pass-fg); font-weight: 700; }
+  .amt-neg { color: var(--fail-fg); font-weight: 700; }
+  .amt-warn { color: var(--partial-fg); font-weight: 700; }
+  .amt-none { color: var(--fg-3); }
 
-  .summary-text { font-size: 0.875rem; line-height: 1.55; color: var(--color-foreground); margin: 0; }
+  /* Pass/Fail Badge */
+  .pf-badge {
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px;
+    font-size: 0.75rem; font-weight: 700; white-space: nowrap; border: 1px solid transparent;
+  }
+  .pf-PASS { background: var(--pass-bg); color: var(--pass-fg); border-color: var(--pass-bd); }
+  .pf-PARTIAL { background: var(--partial-bg); color: var(--partial-fg); border-color: var(--partial-bd); }
+  .pf-CUT, .pf-FAIL { background: var(--fail-bg); color: var(--fail-fg); border-color: var(--fail-bd); }
+  .pf-POLICY { background: var(--muted); color: var(--fg-2); border-color: var(--border); }
 
-  .citation-box {
-    background: var(--color-background); border: 1px solid var(--color-border-subtle);
-    border-radius: var(--radius-sm); padding: 9px 11px;
-    font-size: 0.78125rem; color: var(--color-secondary-fg); line-height: 1.5;
+  .prop-pill {
+    display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 2px 7px; border-radius: 5px; white-space: nowrap;
   }
-  .citation-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .page-tag {
-    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700;
-    padding: 1px 6px; border-radius: 4px;
-    background: var(--color-muted); color: var(--color-info-fg); border: 1px solid var(--color-info-border);
-  }
-  .quote-txt { margin-top: 4px; color: var(--color-muted-foreground); word-break: break-word; }
+  .prop-yes { background: var(--info-bg); color: var(--info-fg); }
+  .prop-no { background: var(--muted); color: var(--fg-3); }
 
-  .card-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: auto; padding-top: 2px; }
+  .src-text { font-size: 0.75rem; color: var(--fg-2); max-width: 170px; word-break: break-word; line-height: 1.35; }
 
-  /* Compact Table View */
-  .table-wrap {
-    width: 100%; overflow-x: auto; background: var(--color-card);
-    border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg);
+  /* Clickable Budget Source Button -> Opens Actual HWP Page Image! */
+  .hwp-btn {
+    min-height: 34px; padding: 4px 10px; border-radius: 7px;
+    border: 1px solid var(--info-bd); background: var(--info-bg); color: var(--info-fg);
+    font-family: var(--mono); font-size: 0.75rem; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
   }
-  table.audit-table {
-    width: 100%; border-collapse: collapse; font-size: 0.875rem; text-align: left;
-  }
-  table.audit-table th {
-    background: var(--color-muted); color: var(--color-secondary-fg);
-    font-size: 0.75rem; font-weight: 700; padding: 11px 12px;
-    border-bottom: 1px solid var(--color-border); white-space: nowrap;
-  }
-  table.audit-table td {
-    padding: 11px 12px; border-bottom: 1px solid var(--color-border-subtle);
-    vertical-align: top; color: var(--color-foreground);
-  }
-  table.audit-table tr:hover td { background: var(--color-muted); }
-  .td-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 0.8125rem; }
+  .hwp-btn:hover { background: var(--info); color: #020617; border-color: var(--info); }
+  .hwp-none { font-size: 0.75rem; color: var(--fg-3); white-space: nowrap; }
 
-  /* Pagination / Empty State / Toast */
-  .load-more-wrap { display: flex; justify-content: center; margin-top: var(--space-5); }
-  .empty-state {
-    background: var(--color-card); border: 1px dashed var(--color-border);
-    border-radius: var(--radius-lg); padding: 36px 20px; text-align: center;
-    color: var(--color-secondary-fg);
+  /* Mobile Card List (auto shown <= 960px) */
+  .mobile-cards { display: none; flex-direction: column; gap: 10px; }
+  .mcard {
+    background: var(--surface); border: 1px solid var(--border-soft); border-left: 4px solid var(--border);
+    border-radius: 11px; padding: 13px 14px; display: flex; flex-direction: column; gap: 8px;
   }
+  .mcard.pf-PASS { border-left-color: var(--pass); }
+  .mcard.pf-PARTIAL { border-left-color: var(--partial); }
+  .mcard.pf-CUT, .mcard.pf-FAIL { border-left-color: var(--fail); }
+  .mcard-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 0.8125rem; background: var(--muted); padding: 9px 10px; border-radius: 8px; }
+  .mk { font-size: 0.7rem; color: var(--fg-3); display: block; }
+  .mv { font-weight: 600; color: var(--fg); word-break: break-word; }
+
+  /* HWP Page Image Viewer Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: min(1040px, 100%); max-height: 94vh;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  }
+  .modal-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--primary);
+  }
+  .modal-title { font-size: 0.9375rem; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .modal-tools { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .modal-quote {
+    padding: 10px 16px; background: var(--muted); border-bottom: 1px solid var(--border-soft);
+    font-size: 0.8125rem; color: var(--fg-2); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .modal-body {
+    flex: 1; overflow: auto; padding: 16px; background: #0B1120;
+    display: flex; justify-content: center; align-items: flex-start;
+  }
+  .img-stage {
+    position: relative; display: inline-block; background: #FFFFFF;
+    border-radius: 6px; overflow: hidden; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+    width: 100%; max-width: 860px;
+  }
+  .img-stage.zoom-150 { max-width: 1280px; }
+  .img-stage.zoom-200 { max-width: 1700px; }
+  .img-stage img { display: block; width: 100%; height: auto; }
+  .row-highlight {
+    position: absolute; left: 2%; right: 2%; height: 6.5%;
+    background: rgba(250, 204, 21, 0.24);
+    border: 2px solid #F59E0B; border-radius: 4px;
+    pointer-events: none; transform: translateY(-50%);
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+  }
+  .row-highlight-tag {
+    position: absolute; right: 6px; top: -22px;
+    background: #F59E0B; color: #0F172A; font-size: 11px; font-weight: 800;
+    padding: 1px 7px; border-radius: 4px; white-space: nowrap;
+  }
+
+  .load-more { display: flex; justify-content: center; margin-top: 16px; }
+  .empty { text-align: center; padding: 36px 16px; color: var(--fg-3); background: var(--surface); border: 1px dashed var(--border); border-radius: 12px; }
   .toast {
-    position: fixed; right: 20px; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 60;
-    background: var(--color-primary); color: var(--color-foreground);
-    border: 1px solid var(--color-accent); border-radius: var(--radius-md);
-    padding: 11px 16px; font-size: 0.875rem; font-weight: 600;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-    display: none; align-items: center; gap: 8px;
+    position: fixed; right: 20px; bottom: 20px; z-index: 120;
+    background: var(--primary); color: var(--fg); border: 1px solid var(--pass);
+    border-radius: 9px; padding: 10px 15px; font-size: 0.8125rem; font-weight: 600;
+    display: none; align-items: center; gap: 6px; box-shadow: 0 10px 26px rgba(0,0,0,0.45);
   }
   .toast.show { display: inline-flex; }
-  mark { background: var(--color-mark-bg); color: var(--color-mark-fg); border-radius: 3px; padding: 0 2px; }
+  mark { background: var(--mark-bg); color: var(--mark-fg); border-radius: 2px; padding: 0 2px; }
 
-  /* Responsive Breakpoints (375px / 768px / 1024px / 1440px) */
-  @media (max-width: 1080px) {
-    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .controls-grid { grid-template-columns: 1fr 1fr; }
-    .field-search { grid-column: 1 / -1; }
-  }
-  @media (max-width: 680px) {
-    :root { --sticky-offset: 230px; }
-    .command-bar { position: static; box-shadow: none; }
-    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .controls-grid { grid-template-columns: 1fr; }
-    .card-grid { grid-template-columns: 1fr; }
-    .amount-strip { grid-template-columns: 1fr; }
-    .header-actions { width: 100%; }
-    .header-actions .btn { flex: 1; }
+  @media (max-width: 960px) {
+    .table-shell { display: none; }
+    .mobile-cards { display: flex; }
+    .controls { position: static; box-shadow: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
   }
 </style>
 </head>
 <body>
-<a class="skip-link" href="#resultsSection">검색 결과로 바로가기</a>
-
-<div class="container">
-  <header class="topbar">
-    <div class="brand-group">
-      <div class="brand-row">
-        <span class="brand-mark" aria-hidden="true">
-          <svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
-        </span>
-        <h1 class="title">Daon 321 · 2027 예산안 수정안 생사 판독기</h1>
-        <span class="ver-pill">158p 전수 · 17개 회계 검산 완료</span>
-      </div>
-      <p class="subtitle" id="scopeDesc">2027년도 예산안 수정안(일반·특별회계 전수) + 기금운용계획안 수정안 + 의원실 요구 177건 통합 판정</p>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>
+        2027 예산안 결과 확인
+        <span class="hwp-tag">HWP 본회의 최종수정안 원본</span>
+      </h1>
+      <p id="subInfo">2027년도 예산안·기금운용계획안 본회의 수정안 HWP 원본 기반 · 예산안 출처 클릭 시 실제 HWP 원문 이미지 표시</p>
     </div>
-
-    <nav class="header-actions" aria-label="도구 및 이동">
+    <div class="head-btns">
       <button type="button" class="btn btn-primary" onclick="downloadCsv()">
         <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span>검색결과 CSV</span>
+        <span>엑셀(CSV) 저장</span>
       </button>
-      <a class="btn" href="./2027_budget_amendment.json" target="_blank" rel="noopener">
-        <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M10 13l-2 2 2 2"/><path d="M14 13l2 2-2 2"/></svg>
-        <span>원본 JSON</span>
-      </a>
-      <a class="btn" href="./">
-        <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><line x1="8.6" y1="7.5" x2="10.8" y2="15.2"/><line x1="15.4" y1="7.5" x2="13.2" y2="15.2"/><line x1="9" y1="6" x2="15" y2="6"/></svg>
-        <span>그래프 뷰</span>
-      </a>
-      <button type="button" class="btn btn-icon" id="themeBtn" onclick="toggleTheme()" aria-label="라이트/다크 테마 전환" title="테마 전환">
-        <svg class="ic" id="themeIcon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      <a class="btn" href="./2027_budget_hwp_original.json" target="_blank" rel="noopener">HWP JSON</a>
+      <a class="btn" href="./">그래프 뷰</a>
+      <button type="button" class="btn btn-icon" onclick="toggleTheme()" aria-label="테마 전환" title="다크/라이트 전환">
+        <svg class="ic" id="themeIc" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </button>
-    </nav>
+    </div>
   </header>
 
-  <section aria-label="의원실 예산 생사 요약">
-    <div class="kpi-grid" id="kpis"></div>
-    <div class="ratio-card" id="ratioCard" aria-label="의원실 177건 판정 비율">
-      <div class="ratio-head">
-        <span class="ratio-title">
-          <svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-          의원실 요구 177건 최종 판정 분포
+  <section class="controls" aria-label="예산 검색">
+    <div class="search-line">
+      <div class="search-box-wrap">
+        <span class="search-ic" aria-hidden="true">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </span>
-        <span class="ratio-nums" id="totalsBar"></span>
+        <label for="qInput" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">사업명, 담당 부처, 경로, 지역명 검색</label>
+        <input id="qInput" class="search-input" type="search" autocomplete="off"
+               placeholder="사업명, 담당 부처, 의원실(경로), 지역명 검색… (공백으로 여러 단어 검색)" autofocus />
+        <button type="button" id="clearBtn" class="clear-btn" onclick="clearSearch()" aria-label="검색어 지우기">
+          <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
-      <div class="ratio-bar" id="ratioBar" role="img" aria-label="생존, 부분생존, 탈락 및 역감액 비율 막대"></div>
-      <div class="ratio-legend" id="ratioLegend"></div>
+      <button type="button" class="btn" onclick="resetAll()">초기화</button>
+    </div>
+
+    <div class="tabs-bar">
+      <div class="tab-group" id="groupTabs" role="group" aria-label="문서 구분"></div>
+      <div class="pf-group" id="pfTabs" role="group" aria-label="당락 필터"></div>
     </div>
   </section>
 
-  <section class="command-bar" aria-label="예산 검색 및 필터">
-    <div class="controls-grid">
-      <div class="field field-search">
-        <label for="qInput">
-          <span>사업명 · 사업코드 · 부처 · 지역명 통합 검색 (공백 = 다중 AND)</span>
-          <span class="kbd" aria-hidden="true">/</span>
-        </label>
-        <div class="input-wrap">
-          <span class="input-icon" aria-hidden="true">
-            <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          </span>
-          <input id="qInput" class="search-input" type="search" autocomplete="off"
-                 placeholder="예: 생계급여, 광주 북구, 여수, 5461-302, 복지부 돌봄…" />
-          <button type="button" id="clearBtn" class="clear-btn" onclick="clearSearch()" aria-label="검색어 지우기">
-            <svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
+  <div class="summary-strip">
+    <div id="resultInfo" aria-live="polite">데이터 불러오는 중…</div>
+    <div id="quickStats"></div>
+  </div>
+
+  <!-- Desktop 10-Column Table -->
+  <div class="table-shell">
+    <table class="btable">
+      <thead>
+        <tr>
+          <th>당락여부</th>
+          <th class="col-proj">사업명</th>
+          <th>증감액(소요)</th>
+          <th>최초요구액</th>
+          <th>제안여부</th>
+          <th>담당</th>
+          <th>경로</th>
+          <th>제출여부</th>
+          <th>최초 출처</th>
+          <th>예산안 출처 (HWP 보기)</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- Mobile Simple Cards -->
+  <div class="mobile-cards" id="mcards"></div>
+
+  <div class="load-more" id="loadMoreWrap" style="display:none;">
+    <button type="button" class="btn" id="loadMoreBtn" onclick="loadMore()">더 보기</button>
+  </div>
+</div>
+
+<!-- Actual HWP Page Image Viewer Modal -->
+<div class="modal-backdrop" id="hwpModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle">
+        <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span id="mTitleTxt">HWP 원문 페이지</span>
+      </div>
+      <div class="modal-tools">
+        <button type="button" class="btn" onclick="stepPage(-1)" aria-label="이전 페이지">이전 쪽</button>
+        <button type="button" class="btn" onclick="stepPage(1)" aria-label="다음 페이지">다음 쪽</button>
+        <button type="button" class="btn" id="zoomBtn" onclick="cycleZoom()">확대 100%</button>
+        <a class="btn" id="openRawImg" href="#" target="_blank" rel="noopener">새 창</a>
+        <button type="button" class="btn" onclick="closeModal()" aria-label="닫기">닫기</button>
+      </div>
+    </div>
+    <div class="modal-quote">
+      <div id="mQuoteTxt" style="flex:1;min-width:200px;"></div>
+      <button type="button" class="btn" onclick="copyCurrentModal()">출처 복사</button>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <div class="img-stage" id="imgStage">
+        <img id="mImg" src="" alt="HWP 원문 해당 페이지 이미지" onload="scrollToHighlight()" />
+        <div class="row-highlight" id="rowHi">
+          <span class="row-highlight-tag">해당 사업 위치</span>
         </div>
       </div>
-
-      <div class="field">
-        <label for="minSel">소관 부처</label>
-        <select id="minSel" class="ctrl-select" onchange="resetPageAndRender()"><option value="">전체 소관 부처</option></select>
-      </div>
-
-      <div class="field">
-        <label for="reqSel">의원실 / 출처</label>
-        <select id="reqSel" class="ctrl-select" onchange="resetPageAndRender()">
-          <option value="">전체 의원실·출처</option>
-          <option value="복지">전진숙 (복지위·증액서식)</option>
-          <option value="주철현">주철현 의원실 (여수)</option>
-          <option value="박지원">박지원 의원실 (해남·완도·진도)</option>
-          <option value="이개호">이개호 의원실 (담양·함평·영광·장성)</option>
-          <option value="김문수">김문수 의원실 (순천)</option>
-          <option value="정진욱">정진욱 의원실 (광주 동남갑)</option>
-          <option value="문금주">문금주 의원실 (고흥·보성·장흥·강진)</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="sortSel">정렬 기준</label>
-        <select id="sortSel" class="ctrl-select" onchange="resetPageAndRender()">
-          <option value="rank">판정 우선순</option>
-          <option value="add_desc">증액 큰 순</option>
-          <option value="cut_desc">감액 큰 순</option>
-          <option value="page_asc">원문 페이지순</option>
-        </select>
-      </div>
-
-      <button type="button" class="btn" onclick="resetAll()" title="모든 필터 초기화">
-        <svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-        <span>초기화</span>
-      </button>
     </div>
-
-    <div class="quick-bar" aria-label="빠른 지역·현안 검색">
-      <span class="quick-label">빠른 검색</span>
-      <button type="button" class="qbtn" onclick="quickQ('광주 북구')">광주 북구</button>
-      <button type="button" class="qbtn" onclick="quickQ('생계급여')">생계급여</button>
-      <button type="button" class="qbtn" onclick="quickQ('장애인')">장애인</button>
-      <button type="button" class="qbtn" onclick="quickQ('통합지원')">통합돌봄</button>
-      <button type="button" class="qbtn" onclick="quickQ('광주군공항')">광주군공항</button>
-      <button type="button" class="qbtn" onclick="quickQ('여수')">여수</button>
-      <button type="button" class="qbtn" onclick="quickQ('순천')">순천</button>
-      <button type="button" class="qbtn" onclick="quickQ('진도')">진도</button>
-      <button type="button" class="qbtn" onclick="quickQ('완도')">완도</button>
-      <button type="button" class="qbtn" onclick="quickQ('담양')">담양</button>
-      <button type="button" class="qbtn" onclick="quickQ('함평')">함평</button>
-      <button type="button" class="qbtn" onclick="quickQ('강진')">강진</button>
-      <button type="button" class="qbtn" onclick="quickQ('아시아문화')">아시아문화</button>
-    </div>
-
-    <div class="chip-row" id="chips" role="group" aria-label="카테고리 및 상태 필터"></div>
-  </section>
-
-  <main id="resultsSection">
-    <div class="results-bar">
-      <div class="results-meta" id="resultInfo" aria-live="polite" aria-atomic="true">데이터 불러오는 중…</div>
-      <div class="view-toggle" role="group" aria-label="보기 방식 전환">
-        <button type="button" id="vCard" aria-pressed="true" onclick="setViewMode('card')">
-          <svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          <span>카드</span>
-        </button>
-        <button type="button" id="vTable" aria-pressed="false" onclick="setViewMode('table')">
-          <svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-          <span>표</span>
-        </button>
-      </div>
-    </div>
-
-    <div id="resultsContainer"></div>
-    <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
-      <button type="button" class="btn" id="loadMoreBtn" onclick="loadMore()">결과 더 보기</button>
-    </div>
-  </main>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite">
-  <svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24" style="color:var(--color-accent-fg);"><polyline points="20 6 9 17 4 12"/></svg>
-  <span id="toastText">복사되었습니다</span>
+  <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" style="color:var(--pass-fg);"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastTxt">복사되었습니다</span>
 </div>
 
 <script>
-const ICONS = {
-  check: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>',
-  alert: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
-  xcircle: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
-  trendDown: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>',
-  info: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
-  copy: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
-  file: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
-  pin: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
-  layers: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
-  target: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',
-  up: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
-  heart: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
-  bookmark: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
-  swap: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>',
+const IC = {
+  pass: '<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>',
+  partial: '<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  fail: '<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+  cut: '<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>',
+  info: '<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+  img: '<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
   moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
 };
 
 let DATA = null;
-let curFilter = 'OFFICE';
-let viewMode = 'card';
+let curGroup = 'PROPOSED'; // PROPOSED | BUDGET | FUND | BUDAE | ALL
+let curPF = 'ALL';         // ALL | PASS | PARTIAL | FAIL | HONAM
 let pageLimit = 80;
-let lastFiltered = [];
-let toastTimer = null;
+let lastRows = [];
+let modalState = { prefix: 'b', page: 1, maxPage: 158, y: 50, zoom: 0, item: null };
+let toastT = null;
 
 const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-
-function cleanLabel(s) {
-  return String(s || '').replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]+\s*/u, '').trim();
-}
-
-function statusIcon(status) {
-  if (status === 'SURVIVED') return ICONS.check;
-  if (status === 'PARTIAL') return ICONS.alert;
-  if (status === 'CUT') return ICONS.trendDown;
-  if (status === 'DEAD') return ICONS.xcircle;
-  return ICONS.info;
-}
-
-function parseDeltaNum(it) {
-  const m = String(it.delta_text || '').match(/([+△\-]?)([\d,]+(?:\.\d+)?)\s*백만원/);
-  if (!m) return 0;
-  const v = parseFloat(m[2].replace(/,/g, '')) || 0;
-  return (m[1] === '△' || m[1] === '-') ? -v : v;
-}
-
-function hi(text, terms) {
-  let out = esc(text);
-  if (!terms.length) return out;
+function hi(txt, terms) {
+  let out = esc(txt);
   for (const t of terms) {
     if (t.length < 2) continue;
-    const re = new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
-    out = out.replace(re, '<mark>$1</mark>');
+    out = out.replace(new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>');
   }
   return out;
 }
-
+function pfIcon(pf) {
+  if (pf === 'PASS') return IC.pass;
+  if (pf === 'PARTIAL') return IC.partial;
+  if (pf === 'CUT') return IC.cut;
+  if (pf === 'FAIL') return IC.fail;
+  return IC.info;
+}
 function showToast(msg) {
   const el = document.getElementById('toast');
-  document.getElementById('toastText').textContent = msg;
+  document.getElementById('toastTxt').textContent = msg;
   el.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove('show'), 2000);
 }
-
 function toggleTheme() {
-  const root = document.documentElement;
-  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  root.setAttribute('data-theme', next);
-  try { localStorage.setItem('daon_budget_theme', next); } catch (_) {}
-  document.getElementById('themeIcon').innerHTML = next === 'dark' ? ICONS.sun : ICONS.moon;
+  const r = document.documentElement;
+  const nxt = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  r.setAttribute('data-theme', nxt);
+  try { localStorage.setItem('daon_budget_theme', nxt); } catch (_) {}
+  document.getElementById('themeIc').innerHTML = nxt === 'dark' ? IC.sun : IC.moon;
 }
 
-function matchQuery(it, terms) {
-  if (!terms.length) return true;
-  if (!it._hay) {
-    it._hay = `${it.project} ${it.sub} ${it.code} ${it.ministry} ${it.account} ${it.requester} ${it.summary} ${it.source_file} ${it.pdf_quote}`.toLowerCase();
-    it._hayNoDash = it._hay.replace(/-/g, '');
-  }
-  return terms.every(t => it._hay.includes(t) || it._hayNoDash.includes(t.replace(/-/g, '')));
-}
-
-function matchReqFilter(it, reqVal) {
-  if (!reqVal) return true;
-  const hay = `${it.requester} ${it.source_file} ${it.source_sheet} ${it.ministry}`.toLowerCase();
-  if (reqVal === '복지') return it.category === 'OFFICE' && (hay.includes('복지') || hay.includes('증액서식'));
-  return hay.includes(reqVal.toLowerCase());
-}
-
-function resetPageAndRender() { pageLimit = 80; render(); }
-function setFilter(f) { curFilter = f; pageLimit = 80; renderKpis(); renderChips(); render(); }
-function setViewMode(m) {
-  viewMode = m;
-  document.getElementById('vCard').setAttribute('aria-pressed', String(m === 'card'));
-  document.getElementById('vTable').setAttribute('aria-pressed', String(m === 'table'));
-  render();
-}
-function quickQ(txt) {
-  document.getElementById('qInput').value = txt;
-  curFilter = 'ALL';
-  pageLimit = 80;
-  renderKpis();
-  renderChips();
-  render();
-}
-function clearSearch() {
-  document.getElementById('qInput').value = '';
-  resetPageAndRender();
-  document.getElementById('qInput').focus();
-}
-function resetAll() {
-  document.getElementById('qInput').value = '';
-  document.getElementById('minSel').value = '';
-  document.getElementById('reqSel').value = '';
-  document.getElementById('sortSel').value = 'rank';
-  curFilter = 'OFFICE';
-  pageLimit = 80;
-  renderKpis();
-  renderChips();
-  render();
-}
+function setGroup(g) { curGroup = g; pageLimit = 80; renderTabs(); render(); }
+function setPF(p) { curPF = p; pageLimit = 80; renderTabs(); render(); }
+function clearSearch() { document.getElementById('qInput').value = ''; pageLimit = 80; render(); document.getElementById('qInput').focus(); }
+function resetAll() { document.getElementById('qInput').value = ''; curGroup = 'PROPOSED'; curPF = 'ALL'; pageLimit = 80; renderTabs(); render(); }
 function loadMore() { pageLimit += 100; render(); }
 
-function renderKpis() {
+function renderTabs() {
   const s = DATA.stats || {};
-  const deadTotal = (s.dead || 0) + (s.cut || 0);
-  const cards = [
-    { key: 'OFFICE_SURVIVED', label: '우리 사업 생존', val: `${s.survived}건`, sub: '의원실 177건 중 확정 반영', color: 'var(--color-accent-fg)', icon: ICONS.check },
-    { key: 'OFFICE_PARTIAL', label: '부분생존 · 확인', val: `${s.partial}건`, sub: '총액증액·세부배정 확인', color: 'var(--color-warning-fg)', icon: ICONS.alert },
-    { key: 'OFFICE_DEAD', label: '탈락 · 역감액', val: `${deadTotal}건`, sub: `탈락 ${s.dead} · 역감액 ${s.cut}`, color: 'var(--color-destructive-fg)', icon: ICONS.xcircle },
-    { key: 'HONAM', label: '전남 · 광주 · 호남', val: `${s.honam_total}건+`, sub: '수정안 내 지역 명시 사업', color: 'var(--color-honam-fg)', icon: ICONS.pin },
-    { key: 'ALL', label: '수정안 전체 DB', val: `${(s.total_records || 0).toLocaleString()}건`, sub: `증액 ${s.budget_add_total} · 감액 ${s.budget_cut_total}`, color: 'var(--color-info-fg)', icon: ICONS.layers },
+  const gList = [
+    ['PROPOSED', '우리 제안 사업', s.office_total],
+    ['BUDGET', '예산안 전체 (HWP)', s.budget_total],
+    ['FUND', '기금 전체 (HWP)', s.fund_total],
+    ['BUDAE', '부대의견', s.budae_total],
+    ['ALL', '전체 통합', s.total_records],
   ];
-  document.getElementById('kpis').innerHTML = cards.map(c => `
-    <button type="button" class="kpi-card" aria-pressed="${curFilter === c.key}" onclick="setFilter('${c.key}')">
-      <span class="kpi-head"><span>${c.label}</span><span style="color:${c.color};">${c.icon}</span></span>
-      <span class="kpi-val" style="color:${c.color};">${c.val}</span>
-      <span class="kpi-sub">${c.sub}</span>
-    </button>
-  `).join('');
-
-  const tot = Math.max(1, s.office_total || 177);
-  const segs = [
-    { label: '생존 확정', n: s.survived || 0, color: 'var(--color-accent)' },
-    { label: '부분생존·확인', n: s.partial || 0, color: 'var(--color-warning)' },
-    { label: '탈락·역감액', n: deadTotal, color: 'var(--color-destructive)' },
-    { label: '정책질의', n: s.policy || 0, color: 'var(--color-muted-foreground)' },
-  ];
-  document.getElementById('ratioBar').innerHTML = segs.map(x =>
-    `<div class="ratio-seg" style="width:${(x.n / tot * 100).toFixed(2)}%;background:${x.color};" title="${x.label} ${x.n}건"></div>`
-  ).join('');
-  document.getElementById('ratioLegend').innerHTML = segs.map(x =>
-    `<span class="leg-item"><span class="leg-dot" style="background:${x.color};"></span>${x.label} <strong>${x.n}건</strong> (${(x.n / tot * 100).toFixed(1)}%)</span>`
+  document.getElementById('groupTabs').innerHTML = gList.map(([k, lbl, cnt]) =>
+    `<button type="button" class="tab-btn" aria-pressed="${curGroup===k}" onclick="setGroup('${k}')">${lbl}<span class="n">${Number(cnt||0).toLocaleString()}</span></button>`
   ).join('');
 
-  const ts = DATA.totals_summary || {};
-  document.getElementById('totalsBar').textContent = `예산총계 ${ts.budget_gov || ''} → ${ts.budget_mod || ''}`;
-}
-
-function renderChips() {
-  const s = DATA.stats || {};
-  const list = [
-    ['OFFICE', ICONS.target, '우리 의원실', s.office_total],
-    ['ALL', ICONS.layers, '전체 검색', s.total_records],
-    ['OFFICE_SURVIVED', ICONS.check, '생존 확정', s.survived],
-    ['OFFICE_PARTIAL', ICONS.alert, '부분생존·확인', s.partial],
-    ['OFFICE_DEAD', ICONS.xcircle, '탈락·역감액', (s.dead || 0) + (s.cut || 0)],
-    ['BUDGET_ADD', ICONS.up, '2027 증액 전수', s.budget_add_total],
-    ['BUDGET_CUT', ICONS.trendDown, '2027 감액 전수', s.budget_cut_total],
-    ['HONAM', ICONS.pin, '전남·광주·호남', null],
-    ['BOKJI', ICONS.heart, '보건복지·돌봄', null],
-    ['BUDAE', ICONS.bookmark, '부대의견', s.budae_total],
-    ['ETC_CHANGE', ICONS.swap, '목·명칭변경', s.etc_total],
-    ['FUND_PDF', ICONS.file, '기금주요', s.fund_highlights],
+  const pList = [
+    ['ALL', '전체', ''],
+    ['PASS', '합격 · 증액', 'pass'],
+    ['PARTIAL', '일부반영(확인)', 'partial'],
+    ['FAIL', '탈락 · 감액', 'fail'],
+    ['HONAM', '전남·광주', ''],
   ];
-  document.getElementById('chips').innerHTML = list.map(([k, ic, lbl, cnt]) => `
-    <button type="button" class="chip" aria-pressed="${curFilter === k}" onclick="setFilter('${k}')">
-      ${ic}<span>${lbl}</span>${cnt !== null ? `<span class="cnt">${Number(cnt).toLocaleString()}</span>` : ''}
-    </button>
-  `).join('');
+  document.getElementById('pfTabs').innerHTML = pList.map(([k, lbl, cls]) =>
+    `<button type="button" class="pf-btn ${cls}" aria-pressed="${curPF===k}" onclick="setPF('${k}')">${lbl}</button>`
+  ).join('');
+
+  document.getElementById('quickStats').innerHTML =
+    `의원실 177건 판정: <strong style="color:var(--pass-fg);">합격 ${s.survived}</strong> · <strong style="color:var(--partial-fg);">일부반영 ${s.partial}</strong> · <strong style="color:var(--fail-fg);">역감액 ${s.cut} / 탈락 ${s.dead}</strong>`;
 }
 
-function buildCitation(it) {
-  const pg = it.pdf_page ? ` P${it.pdf_page}` : '';
-  return [
-    `[${cleanLabel(it.status_label)}] ${it.project}${it.code ? ' (' + it.code + ')' : ''}`,
-    `- 소관/회계: ${it.ministry || '-'} / ${it.account || '-'}`,
-    `- 요구(정부안) → 최종반영: ${it.req_amt || '-'} → ${it.delta_text || '-'}`,
-    `- 판정요약: ${it.summary || '-'}`,
-    `- 출처(수정안): ${it.pdf_source || '-'}${pg}`,
-    `- 출처(시트): ${it.source_file || '-'} [${it.source_sheet || '-'}]`,
-    `- 원문발췌: ${it.pdf_quote || '-'}`,
-  ].join('\n');
-}
-
-function copyCit(id) {
-  const it = DATA.items.find(x => x.id === id);
-  if (!it) return;
-  const txt = buildCitation(it);
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(() => showToast('출처 포함 판정 결과를 복사했습니다'));
-  } else {
-    prompt('아래 출처 포함 결과를 복사하세요:', txt);
+function matchQ(it, terms) {
+  if (!terms.length) return true;
+  if (!it._hay) {
+    it._hay = `${it.project} ${it.code} ${it.dept} ${it.channel} ${it.submitted} ${it.init_source} ${it.budget_source} ${it.summary} ${it.pdf_quote}`.toLowerCase();
+    it._hayND = it._hay.replace(/-/g, '');
   }
-}
-
-function saveTxt(id) {
-  const it = DATA.items.find(x => x.id === id);
-  if (!it) return;
-  const blob = new Blob([buildCitation(it)], { type: 'text/plain;charset=utf-8' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `예산결과_${(it.code || it.id).replace(/[^a-zA-Z0-9가-힣_-]/g, '_')}.txt`;
-  a.click();
-  URL.revokeObjectURL(a.href);
-  showToast('출처 파일(.txt)을 저장했습니다');
-}
-
-function downloadCsv() {
-  const headers = ['ID','구분','판정','소관','회계','사업명','사업코드','의뢰처','요구액/정부안','최종반영','판정요약','PDF페이지','출처'];
-  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-  const lines = [headers.map(q).join(',')];
-  for (const it of lastFiltered) {
-    lines.push([it.id, it.category, cleanLabel(it.status_label), it.ministry, it.account, it.project, it.code, it.requester, it.req_amt, it.delta_text, it.summary, it.pdf_page || '', it.pdf_source].map(q).join(','));
-  }
-  const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `2027_예산결과_${lastFiltered.length}건.csv`;
-  a.click();
-  URL.revokeObjectURL(a.href);
-  showToast(`CSV 다운로드 완료 (${lastFiltered.length.toLocaleString()}건)`);
+  return terms.every(t => it._hay.includes(t) || it._hayND.includes(t.replace(/-/g, '')));
 }
 
 function render() {
@@ -903,198 +541,229 @@ function render() {
   const qRaw = (document.getElementById('qInput').value || '').trim();
   document.getElementById('clearBtn').style.display = qRaw ? 'inline-flex' : 'none';
   const terms = qRaw.toLowerCase().split(/\s+/).filter(Boolean);
-  const minVal = document.getElementById('minSel').value;
-  const reqVal = document.getElementById('reqSel').value;
-  const sortVal = document.getElementById('sortSel').value;
 
-  const baseFilter = it => (!minVal || it.ministry === minVal) && matchReqFilter(it, reqVal) && matchQuery(it, terms);
-  let rows = DATA.items.filter(it => {
-    if (!baseFilter(it)) return false;
-    if (curFilter === 'OFFICE') return it.category === 'OFFICE';
-    if (curFilter === 'OFFICE_SURVIVED') return it.category === 'OFFICE' && it.status === 'SURVIVED';
-    if (curFilter === 'OFFICE_PARTIAL') return it.category === 'OFFICE' && it.status === 'PARTIAL';
-    if (curFilter === 'OFFICE_DEAD') return it.category === 'OFFICE' && (it.status === 'DEAD' || it.status === 'CUT');
-    if (curFilter === 'BUDGET_ADD') return it.category === 'BUDGET_ADD';
-    if (curFilter === 'BUDGET_CUT') return it.category === 'BUDGET_CUT';
-    if (curFilter === 'HONAM') return !!it.is_honam;
-    if (curFilter === 'BOKJI') return !!it.is_bokji;
-    if (curFilter === 'BUDAE') return it.category === 'BUDAE';
-    if (curFilter === 'ETC_CHANGE') return it.category === 'ETC_CHANGE';
-    if (curFilter === 'FUND_PDF') return it.category === 'FUND_PDF';
+  const pfOk = it => {
+    if (curPF === 'ALL') return true;
+    if (curPF === 'PASS') return it.pass_fail === 'PASS';
+    if (curPF === 'PARTIAL') return it.pass_fail === 'PARTIAL';
+    if (curPF === 'FAIL') return it.pass_fail === 'FAIL' || it.pass_fail === 'CUT';
+    if (curPF === 'HONAM') return !!it.is_honam;
     return true;
-  });
+  };
 
-  let extraHtml = '';
-  if (terms.length > 0 && curFilter === 'OFFICE') {
-    const allHits = DATA.items.filter(baseFilter).length;
+  let rows = DATA.items.filter(it => (curGroup === 'ALL' || it.group === curGroup) && pfOk(it) && matchQ(it, terms));
+
+  let autoNote = '';
+  if (terms.length > 0 && curGroup === 'PROPOSED') {
+    const allHits = DATA.items.filter(it => pfOk(it) && matchQ(it, terms)).length;
     if (rows.length === 0 && allHits > 0) {
-      rows = DATA.items.filter(baseFilter);
-      extraHtml = ` · 의원실 177건 시트에 없어 <strong>2027 수정안 전체(${allHits.toLocaleString()}건)</strong>에서 자동 검색됨`;
+      rows = DATA.items.filter(it => pfOk(it) && matchQ(it, terms));
+      autoNote = ` · 우리 제안 목록에 없어 <strong>전체 HWP 수정안(${allHits.toLocaleString()}건)</strong>에서 자동 검색됨`;
     } else if (allHits > rows.length) {
-      extraHtml = ` · <button type="button" style="background:none;border:none;color:var(--color-info-fg);font-weight:700;cursor:pointer;padding:0;font-family:inherit;text-decoration:underline;" onclick="setFilter('ALL')">전체 DB 매칭 ${allHits.toLocaleString()}건 모두 보기</button>`;
+      autoNote = ` · <button type="button" style="background:none;border:none;color:var(--info-fg);font-weight:700;cursor:pointer;text-decoration:underline;padding:0;font-family:inherit;" onclick="setGroup('ALL')">예산안·기금 전체 매칭 ${allHits.toLocaleString()}건 보기</button>`;
     }
   }
 
-  const rank = it => it.category === 'OFFICE' ? (it.status === 'SURVIVED' ? 0 : (it.status === 'CUT' ? 1 : (it.status === 'PARTIAL' ? 2 : 3))) : (it.category === 'BUDGET_ADD' ? 4 : (it.category === 'BUDGET_CUT' ? 5 : (it.category === 'BUDAE' ? 6 : 7)));
-  if (sortVal === 'add_desc') {
-    rows.sort((a, b) => (b._delta || 0) - (a._delta || 0));
-  } else if (sortVal === 'cut_desc') {
-    rows.sort((a, b) => (a._delta || 0) - (b._delta || 0));
-  } else if (sortVal === 'page_asc') {
-    rows.sort((a, b) => (a.pdf_page || 9999) - (b.pdf_page || 9999));
-  } else {
-    rows.sort((a, b) => rank(a) - rank(b));
-  }
-  lastFiltered = rows;
+  const ord = it => it.group === 'PROPOSED' ? ({ PASS: 0, CUT: 1, PARTIAL: 2, FAIL: 3, POLICY: 4 }[it.pass_fail] ?? 5) : (it.group === 'BUDGET' ? 6 : (it.group === 'FUND' ? 7 : 8));
+  rows.sort((a, b) => ord(a) - ord(b));
+  lastRows = rows;
 
   const shown = rows.slice(0, pageLimit);
-  document.getElementById('resultInfo').innerHTML = `검색 결과 <strong>${rows.length.toLocaleString()}</strong>건 중 ${shown.length.toLocaleString()}건 표시${extraHtml}`;
-
-  const wrap = document.getElementById('loadMoreWrap');
+  document.getElementById('resultInfo').innerHTML = `검색 결과 <strong>${rows.length.toLocaleString()}</strong>건 중 ${shown.length.toLocaleString()}건 표시${autoNote}`;
+  const lm = document.getElementById('loadMoreWrap');
   if (rows.length > pageLimit) {
-    wrap.style.display = 'flex';
-    document.getElementById('loadMoreBtn').textContent = `결과 더 보기 (${(rows.length - pageLimit).toLocaleString()}건 남음)`;
+    lm.style.display = 'flex';
+    document.getElementById('loadMoreBtn').textContent = `더 보기 (${(rows.length - pageLimit).toLocaleString()}건 남음)`;
   } else {
-    wrap.style.display = 'none';
+    lm.style.display = 'none';
   }
 
-  const box = document.getElementById('resultsContainer');
   if (!shown.length) {
-    box.innerHTML = `<div class="empty-state"><p style="margin:0 0 8px;font-weight:700;color:var(--color-foreground);">일치하는 예산 항목이 없습니다</p><p style="margin:0 0 14px;font-size:0.875rem;">필터를 <strong>전체 검색</strong>으로 전환하거나 키워드를 줄여 다시 시도해 주세요.</p><button type="button" class="btn" onclick="setFilter('ALL')">전체 1,941건에서 검색</button></div>`;
+    document.getElementById('tbody').innerHTML = `<tr><td colspan="10" style="text-align:center;padding:32px;color:var(--fg-3);">일치하는 사업이 없습니다. 상단 탭을 <b>전체 통합</b>으로 바꿔 검색해 보세요.</td></tr>`;
+    document.getElementById('mcards').innerHTML = `<div class="empty">일치하는 사업이 없습니다. 상단 탭을 <b>전체 통합</b>으로 바꿔 검색해 보세요.</div>`;
     return;
   }
 
-  const catLabel = { OFFICE: '의원실요구', BUDGET_ADD: '수정안 증액', BUDGET_CUT: '수정안 감액', BUDAE: '부대의견', ETC_CHANGE: '항목·명칭변경', FUND_PDF: '기금주요' };
+  const deltaCls = it => it.pass_fail === 'PASS' ? 'amt-pos' : ((it.pass_fail === 'CUT' || it.pass_fail === 'FAIL') ? 'amt-neg' : (it.pass_fail === 'PARTIAL' ? 'amt-warn' : 'amt-none'));
 
-  if (viewMode === 'table') {
-    box.innerHTML = `
-      <div class="table-wrap">
-        <table class="audit-table">
-          <thead>
-            <tr>
-              <th>판정</th>
-              <th>소관 · 회계</th>
-              <th>사업명 / 세부내역</th>
-              <th>요구 / 정부안</th>
-              <th>최종 반영</th>
-              <th>출처</th>
-              <th>작업</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${shown.map(it => `
-              <tr>
-                <td><span class="status-pill st-${it.status}">${statusIcon(it.status)}<span>${esc(cleanLabel(it.status_label))}</span></span></td>
-                <td><div style="font-weight:600;">${hi(it.ministry || '-', terms)}</div><div style="font-size:0.75rem;color:var(--color-muted-foreground);">${esc(it.account || '-')}</div></td>
-                <td>
-                  <div style="font-weight:700;">${hi(it.project, terms)}${it.code ? `<span class="code-badge">${esc(it.code)}</span>` : ''}</div>
-                  <div style="font-size:0.8125rem;color:var(--color-secondary-fg);margin-top:3px;">${hi(it.summary, terms)}</div>
-                </td>
-                <td class="td-mono">${esc(it.req_amt || '-')}</td>
-                <td class="td-mono" style="font-weight:700;color:${it.status==='SURVIVED'?'var(--color-accent-fg)':(it.status==='CUT'||it.status==='DEAD'?'var(--color-destructive-fg)':'var(--color-warning-fg)')};">${esc(it.delta_text || '-')}</td>
-                <td class="td-mono">${it.pdf_page ? `<span class="page-tag">P.${it.pdf_page}</span>` : '-'}</td>
-                <td><button type="button" class="btn btn-sm" onclick="copyCit('${it.id}')" aria-label="출처 복사">${ICONS.copy}</button></td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
+  // Desktop 10-column table
+  document.getElementById('tbody').innerHTML = shown.map(it => `
+    <tr>
+      <td><span class="pf-badge pf-${it.pass_fail}">${pfIcon(it.pass_fail)}<span>${esc(it.pass_label)}</span></span></td>
+      <td class="col-proj">
+        <div class="proj-name">${hi(it.project, terms)}${it.code ? `<span class="code-chip">${esc(it.code)}</span>` : ''}</div>
+        <div class="proj-sub">${hi(it.summary, terms)}</div>
+      </td>
+      <td class="mono ${deltaCls(it)}">${esc(it.delta)}</td>
+      <td class="mono">${esc(it.init_req)}</td>
+      <td><span class="prop-pill ${it.proposed==='제안함'?'prop-yes':'prop-no'}">${esc(it.proposed)}</span></td>
+      <td>${hi(it.dept, terms)}</td>
+      <td>${hi(it.channel, terms)}</td>
+      <td style="white-space:nowrap;">${esc(it.submitted)}</td>
+      <td><div class="src-text">${esc(it.init_source)}</div></td>
+      <td>
+        ${it.hwp_img
+          ? `<button type="button" class="hwp-btn" onclick="openHwp('${it.id}')">${IC.img}<span>${esc(it.budget_source)}</span></button>`
+          : `<span class="hwp-none">${esc(it.budget_source)}</span>`}
+      </td>
+    </tr>
+  `).join('');
+
+  // Mobile cards (exact same 10 fields)
+  document.getElementById('mcards').innerHTML = shown.map(it => `
+    <article class="mcard pf-${it.pass_fail}">
+      <div class="mcard-head">
+        <div class="proj-name">${hi(it.project, terms)}${it.code ? `<span class="code-chip">${esc(it.code)}</span>` : ''}</div>
+        <span class="pf-badge pf-${it.pass_fail}">${pfIcon(it.pass_fail)}<span>${esc(it.pass_label)}</span></span>
       </div>
-    `;
-    return;
-  }
-
-  box.innerHTML = `<div class="card-grid">${shown.map(it => {
-    const valCls = it.status === 'SURVIVED' ? 'pos' : ((it.status === 'CUT' || it.status === 'DEAD') ? 'neg' : 'warn');
-    return `
-      <article class="item-card st-${it.status}">
-        <div class="card-top">
-          <div class="proj-title">${hi(it.project, terms)}${it.code ? `<span class="code-badge">${esc(it.code)}</span>` : ''}</div>
-          <span class="status-pill st-${it.status}">${statusIcon(it.status)}<span>${esc(cleanLabel(it.status_label))}</span></span>
-        </div>
-        <div class="meta-line">
-          <span class="pill-tag ${it.category === 'OFFICE' ? 'office' : ''}">${catLabel[it.category] || it.category}</span>
-          ${it.is_honam ? '<span class="pill-tag honam">전남·광주</span>' : ''}
-          <strong>${hi(it.ministry || '-', terms)}</strong>
-          <span aria-hidden="true">·</span>
-          <span>${esc(it.account || '-')}</span>
-          <span aria-hidden="true">·</span>
-          <span>${hi(it.requester || '-', terms)}</span>
-        </div>
-        <div class="amount-strip">
-          <div class="amt-col">
-            <span class="amt-lbl">${it.category === 'OFFICE' ? '의원실 요구액' : '정부안 금액'}</span>
-            <span class="amt-val">${esc(it.req_amt || '-')}</span>
-          </div>
-          <div class="amt-col">
-            <span class="amt-lbl">최종 반영 결과</span>
-            <span class="amt-val ${valCls}">${esc(it.delta_text || '-')}</span>
-          </div>
-        </div>
-        <p class="summary-text">${hi(it.summary, terms)}</p>
-        <div class="citation-box">
-          <div class="citation-row">
-            <strong>출처</strong>
-            <span>${esc(it.source_file)} [${esc(it.source_sheet)}]</span>
-            ${it.pdf_page ? `<span class="page-tag">원문 P.${it.pdf_page}</span>` : ''}
-          </div>
-          <div class="quote-txt">${hi(it.pdf_quote, terms)}</div>
-        </div>
-        <div class="card-actions">
-          <button type="button" class="btn btn-sm" onclick="copyCit('${it.id}')">${ICONS.copy}<span>출처 포함 복사</span></button>
-          <button type="button" class="btn btn-sm" onclick="saveTxt('${it.id}')">${ICONS.file}<span>출처 .txt 저장</span></button>
-        </div>
-      </article>
-    `;
-  }).join('')}</div>`;
+      <div class="mgrid">
+        <div><span class="mk">증감액(소요)</span><span class="mv mono ${deltaCls(it)}">${esc(it.delta)}</span></div>
+        <div><span class="mk">최초요구액</span><span class="mv mono">${esc(it.init_req)}</span></div>
+        <div><span class="mk">제안여부</span><span class="mv">${esc(it.proposed)}</span></div>
+        <div><span class="mk">담당</span><span class="mv">${hi(it.dept, terms)}</span></div>
+        <div><span class="mk">경로</span><span class="mv">${hi(it.channel, terms)}</span></div>
+        <div><span class="mk">제출여부</span><span class="mv">${esc(it.submitted)}</span></div>
+        <div style="grid-column:1/-1;"><span class="mk">최초 출처</span><span class="mv">${esc(it.init_source)}</span></div>
+      </div>
+      <div class="proj-sub">${hi(it.summary, terms)}</div>
+      <div>
+        ${it.hwp_img
+          ? `<button type="button" class="hwp-btn" style="width:100%;justify-content:center;min-height:42px;" onclick="openHwp('${it.id}')">${IC.img}<span>예산안 출처: ${esc(it.budget_source)} (실제 HWP 이미지 보기)</span></button>`
+          : `<span class="hwp-none">예산안 출처: ${esc(it.budget_source)}</span>`}
+      </div>
+    </article>
+  `).join('');
 }
 
-// Keyboard shortcuts: '/' focuses search, 'Escape' clears search
+// HWP Page Image Viewer Modal
+function openHwp(id) {
+  const it = DATA.items.find(x => x.id === id);
+  if (!it || !it.hwp_img) return;
+  const m = it.hwp_img.match(/^([bf])_(\d{3})\.webp$/);
+  modalState = {
+    prefix: m ? m[1] : 'b',
+    page: m ? parseInt(m[2], 10) : (it.pdf_page || 1),
+    maxPage: (m && m[1] === 'f') ? 64 : 158,
+    y: it.hwp_y != null ? it.hwp_y : 50,
+    zoom: 0,
+    item: it,
+    origPage: m ? parseInt(m[2], 10) : (it.pdf_page || 1),
+  };
+  updateModalView();
+  document.getElementById('hwpModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function updateModalView() {
+  const s = modalState;
+  const docName = s.prefix === 'f' ? '2027 기금운용계획안 본회의수정안' : '2027 예산안 본회의수정안';
+  const fname = `${s.prefix}_${String(s.page).padStart(3, '0')}.webp`;
+  const url = `./hwp_img/${fname}`;
+  document.getElementById('mTitleTxt').textContent = `${docName} · P.${s.page} / ${s.maxPage}`;
+  document.getElementById('mQuoteTxt').innerHTML = `<strong>${esc(s.item.project)}</strong> — ${esc(s.item.pdf_quote || s.item.summary)}`;
+  document.getElementById('openRawImg').href = url;
+  const stage = document.getElementById('imgStage');
+  stage.className = 'img-stage' + (s.zoom === 1 ? ' zoom-150' : (s.zoom === 2 ? ' zoom-200' : ''));
+  document.getElementById('zoomBtn').textContent = '확대 ' + (s.zoom === 0 ? '100%' : (s.zoom === 1 ? '150%' : '200%'));
+  const hiEl = document.getElementById('rowHi');
+  if (s.page === s.origPage && s.y != null) {
+    hiEl.style.display = 'block';
+    hiEl.style.top = s.y + '%';
+  } else {
+    hiEl.style.display = 'none';
+  }
+  document.getElementById('mImg').src = url;
+}
+
+function scrollToHighlight() {
+  const s = modalState;
+  const body = document.getElementById('modalBody');
+  const stage = document.getElementById('imgStage');
+  if (s.page === s.origPage && s.y != null) {
+    const targetY = (stage.scrollHeight * s.y / 100) - (body.clientHeight * 0.42);
+    body.scrollTop = Math.max(0, targetY);
+  } else {
+    body.scrollTop = 0;
+  }
+}
+
+function stepPage(delta) {
+  const nxt = modalState.page + delta;
+  if (nxt < 1 || nxt > modalState.maxPage) return;
+  modalState.page = nxt;
+  updateModalView();
+}
+
+function cycleZoom() {
+  modalState.zoom = (modalState.zoom + 1) % 3;
+  updateModalView();
+}
+
+function closeModal() {
+  document.getElementById('hwpModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function copyCurrentModal() {
+  const it = modalState.item;
+  if (!it) return;
+  const txt = `[${it.pass_label}] ${it.project}\n- 증감액(소요): ${it.delta}\n- 최초요구액: ${it.init_req} (${it.proposed})\n- 담당: ${it.dept} / 경로: ${it.channel} / 제출: ${it.submitted}\n- 최초 출처: ${it.init_source}\n- 예산안 출처: ${it.budget_source}\n- HWP 원문: ${it.pdf_quote}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast('출처 포함 결과를 복사했습니다'));
+  }
+}
+
+function downloadCsv() {
+  const cols = ['당락여부','사업명','사업코드','증감액(소요)','최초요구액','제안여부','담당','경로','제출여부','최초출처','예산안출처','판정요약'];
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const lines = [cols.map(q).join(',')];
+  for (const it of lastRows) {
+    lines.push([it.pass_label, it.project, it.code, it.delta, it.init_req, it.proposed, it.dept, it.channel, it.submitted, it.init_source, it.budget_source, it.summary].map(q).join(','));
+  }
+  const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `2027_예산안결과_${lastRows.length}건.csv`;
+  a.click(); URL.revokeObjectURL(a.href);
+  showToast(`CSV 저장 완료 (${lastRows.length.toLocaleString()}건)`);
+}
+
 document.addEventListener('keydown', e => {
-  const input = document.getElementById('qInput');
-  if (e.key === '/' && document.activeElement !== input && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+  if (e.key === 'Escape') {
+    if (document.getElementById('hwpModal').classList.contains('open')) closeModal();
+    else if (document.getElementById('qInput').value) clearSearch();
+  } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
     e.preventDefault();
-    input.focus();
-  } else if (e.key === 'Escape' && document.activeElement === input && input.value) {
-    clearSearch();
+    document.getElementById('qInput').focus();
   }
 });
 
-let debounceTimer = null;
+let dt = null;
 document.getElementById('qInput').addEventListener('input', () => {
-  clearTimeout(debounceTimer);
-  debounceTimer = setTimeout(resetPageAndRender, 90);
+  clearTimeout(dt);
+  dt = setTimeout(() => { pageLimit = 80; render(); }, 80);
 });
 
-// Restore saved theme if user toggled it
 try {
   const saved = localStorage.getItem('daon_budget_theme');
   if (saved === 'light' || saved === 'dark') {
     document.documentElement.setAttribute('data-theme', saved);
-    document.getElementById('themeIcon').innerHTML = saved === 'dark' ? ICONS.sun : ICONS.moon;
+    document.getElementById('themeIc').innerHTML = saved === 'dark' ? IC.sun : IC.moon;
   }
 } catch (_) {}
 
-fetch('./budget_audit_2027.json?v=20261202_2220')
+fetch('./budget_simple_2027.json?v=20261202_2238')
   .then(r => r.json())
   .then(d => {
     DATA = d;
-    for (const it of DATA.items) { it._delta = parseDeltaNum(it); }
-    document.getElementById('scopeDesc').textContent = `${d.pdf_scope} · 업데이트 ${d.updated_at}`;
-    const mins = Array.from(new Set(d.items.map(x => x.ministry).filter(Boolean))).sort();
-    document.getElementById('minSel').innerHTML = `<option value="">전체 소관 (${mins.length})</option>` + mins.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
-    renderKpis();
-    renderChips();
+    document.getElementById('subInfo').textContent = `${d.pdf_scope} · 업데이트 ${d.updated_at} · 예산안 출처 클릭 시 실제 HWP 원문 이미지 표시`;
+    renderTabs();
     const q = new URLSearchParams(location.search).get('q');
-    if (q) {
-      document.getElementById('qInput').value = q;
-      curFilter = 'ALL';
-      renderKpis();
-      renderChips();
-    }
+    if (q) { document.getElementById('qInput').value = q; curGroup = 'ALL'; renderTabs(); }
     render();
   })
   .catch(err => {
-    document.getElementById('resultInfo').textContent = '데이터를 불러오지 못했습니다: ' + err;
+    document.getElementById('resultInfo').textContent = '데이터 로딩 오류: ' + err;
   });
 </script>
 </body>
