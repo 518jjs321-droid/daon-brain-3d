@@ -1,194 +1,714 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
-<title>Daon 321 — 2027 예산안·기금 수정안 결과 전용 검색창</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Daon 321 · 2027 예산안 수정안 생사 판독기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #0b0e14; --surface: #121722; --elevated: #1a2130; --hover: #212a3d;
-    --border: rgba(148,163,184,0.16); --border-strong: rgba(148,163,184,0.32);
-    --text: #f1f5f9; --text-2: #94a3b8; --text-3: #64748b;
-    --accent: #3b82f6; --accent-soft: rgba(59,130,246,0.16);
-    --green: #34d399; --amber: #fbbf24; --red: #f87171;
-    --font: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", "Segoe UI", sans-serif;
-    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+    /* UI/UX Pro Max — Dark Mode (OLED) Design Tokens */
+    --color-background: #020617;
+    --color-primary: #0F172A;
+    --color-secondary: #1E293B;
+    --color-card: #0E1223;
+    --color-muted: #1A1E2F;
+    --color-hover: #232A40;
+    --color-foreground: #F8FAFC;
+    --color-secondary-fg: #CBD5E1;
+    --color-muted-foreground: #94A3B8;
+    --color-border: #334155;
+    --color-border-subtle: rgba(148, 163, 184, 0.2);
+
+    /* Semantic Status Tokens (>= 4.5:1 text contrast on card/surface) */
+    --color-accent: #22C55E;
+    --color-on-accent: #052E16;
+    --color-accent-fg: #4ADE80;
+    --color-accent-bg: rgba(34, 197, 94, 0.14);
+    --color-accent-border: rgba(34, 197, 94, 0.42);
+
+    --color-warning: #F59E0B;
+    --color-warning-fg: #FCD34D;
+    --color-warning-bg: rgba(245, 158, 11, 0.14);
+    --color-warning-border: rgba(245, 158, 11, 0.42);
+
+    --color-destructive: #EF4444;
+    --color-destructive-fg: #FCA5A5;
+    --color-destructive-bg: rgba(239, 68, 68, 0.14);
+    --color-destructive-border: rgba(239, 68, 68, 0.42);
+
+    --color-info: #38BDF8;
+    --color-info-fg: #7DD3FC;
+    --color-info-bg: rgba(56, 189, 248, 0.14);
+    --color-info-border: rgba(56, 189, 248, 0.42);
+
+    --color-honam-fg: #FDA4AF;
+    --color-honam-bg: rgba(244, 63, 94, 0.15);
+
+    --color-ring: #FFFFFF;
+    --color-mark-bg: rgba(250, 204, 21, 0.28);
+    --color-mark-fg: #FEF08A;
+
+    /* Typography & Spacing Rhythm (Density 7/10) */
+    --font-sans: "Fira Sans", "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "Fira Code", ui-monospace, "Cascadia Code", Consolas, monospace;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --sticky-offset: 172px;
+    --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 1280px; margin: 0 auto; padding: 16px 16px 60px; }
-  header {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-    padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+
+  [data-theme="light"] {
+    --color-background: #F8FAFC;
+    --color-primary: #FFFFFF;
+    --color-secondary: #F1F5F9;
+    --color-card: #FFFFFF;
+    --color-muted: #F1F5F9;
+    --color-hover: #E2E8F0;
+    --color-foreground: #0F172A;
+    --color-secondary-fg: #334155;
+    --color-muted-foreground: #475569;
+    --color-border: #CBD5E1;
+    --color-border-subtle: #E2E8F0;
+
+    --color-accent: #16A34A;
+    --color-on-accent: #FFFFFF;
+    --color-accent-fg: #15803D;
+    --color-accent-bg: #DCFCE7;
+    --color-accent-border: #86EFAC;
+
+    --color-warning: #D97706;
+    --color-warning-fg: #B45309;
+    --color-warning-bg: #FEF3C7;
+    --color-warning-border: #FCD34D;
+
+    --color-destructive: #DC2626;
+    --color-destructive-fg: #B91C1C;
+    --color-destructive-bg: #FEE2E2;
+    --color-destructive-border: #FCA5A5;
+
+    --color-info: #0284C7;
+    --color-info-fg: #0369A1;
+    --color-info-bg: #E0F2FE;
+    --color-info-border: #7DD3FC;
+
+    --color-honam-fg: #BE123C;
+    --color-honam-bg: #FFE4E6;
+
+    --color-ring: #0F172A;
+    --color-mark-bg: #FEF08A;
+    --color-mark-fg: #713F12;
   }
-  .brand { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
-  .brand em { font-style: normal; font-size: 11px; font-weight: 700; color: #93c5fd; background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; }
-  .subhead { font-size: 12px; color: var(--text-2); margin-top: 3px; }
-  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    font-size: 16px;
+    scroll-padding-top: var(--sticky-offset);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Focus Appearance (WCAG 2.2 AA/AAA — 2px solid + 2px offset) */
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px; z-index: 100;
+    background: var(--color-accent); color: var(--color-on-accent);
+    padding: 10px 16px; border-radius: var(--radius-sm); font-weight: 700; text-decoration: none;
+  }
+  .skip-link:focus { left: 16px; }
+
+  /* Icon system — uniform 1.75px stroke SVG */
+  .ic {
+    width: 18px; height: 18px; flex: 0 0 auto;
+    stroke: currentColor; fill: none; stroke-width: 1.75;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .ic-sm { width: 15px; height: 15px; }
+  .ic-lg { width: 20px; height: 20px; }
+
+  .container {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(72px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+
+  /* Header */
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: var(--space-4); padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-border-subtle);
+    margin-bottom: var(--space-5);
+  }
+  .brand-group { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: var(--color-accent-bg); border: 1px solid var(--color-accent-border);
+    color: var(--color-accent-fg); display: inline-flex; align-items: center; justify-content: center;
+  }
+  h1.title {
+    margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .ver-pill {
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+    padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    background: var(--color-info-bg); color: var(--color-info-fg);
+    border: 1px solid var(--color-info-border);
+  }
+  .subtitle {
+    margin: 0; font-size: 0.875rem; color: var(--color-muted-foreground);
+  }
+
+  .header-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+
+  /* Buttons — >= 44px touch targets, stable state transitions */
   .btn {
-    background: var(--elevated); border: 1px solid var(--border); color: var(--text);
-    border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
-    text-decoration: none; display: inline-flex; align-items: center; gap: 5px; font-family: inherit;
+    min-height: 44px; padding: 0 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: var(--color-primary); color: var(--color-foreground);
+    font-family: inherit; font-size: 0.875rem; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    cursor: pointer; text-decoration: none; white-space: nowrap;
+    transition: background-color 160ms var(--ease-ui), border-color 160ms var(--ease-ui), color 160ms var(--ease-ui);
   }
-  .btn:hover { background: var(--hover); border-color: var(--border-strong); }
-  .btn.primary { background: var(--accent-soft); border-color: var(--accent); color: #93c5fd; }
+  .btn:hover { background: var(--color-hover); border-color: var(--color-muted-foreground); }
+  .btn:active { opacity: 0.88; }
+  .btn-primary {
+    background: var(--color-accent); color: var(--color-on-accent);
+    border-color: var(--color-accent);
+  }
+  .btn-primary:hover { filter: brightness(1.06); background: var(--color-accent); border-color: var(--color-accent); }
+  .btn-icon { width: 44px; padding: 0; }
+  .btn-sm { min-height: 40px; padding: 0 12px; font-size: 0.8125rem; }
 
-  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 14px; }
-  .kpi {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-    padding: 12px 14px; cursor: pointer; transition: border-color .15s, transform .1s;
+  /* Executive Scoreboard Bento */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-3); margin-bottom: var(--space-3);
   }
-  .kpi:hover { border-color: var(--border-strong); transform: translateY(-1px); }
-  .kpi .k { font-size: 11.5px; color: var(--text-2); font-weight: 600; }
-  .kpi .v { font-size: 22px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
-  .kpi .d { font-size: 10.5px; color: var(--text-3); margin-top: 2px; }
+  .kpi-card {
+    appearance: none; text-align: left; width: 100%;
+    min-height: 92px; padding: 14px 16px;
+    background: var(--color-card); border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-lg); color: var(--color-foreground);
+    cursor: pointer; font-family: inherit;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+    transition: background-color 160ms var(--ease-ui), border-color 160ms var(--ease-ui);
+  }
+  .kpi-card:hover { background: var(--color-muted); border-color: var(--color-border); }
+  .kpi-card[aria-pressed="true"] {
+    background: var(--color-muted);
+    border-color: var(--color-accent);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+  }
+  .kpi-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 0.8125rem; font-weight: 600; color: var(--color-secondary-fg);
+  }
+  .kpi-val {
+    font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700;
+    font-variant-numeric: tabular-nums; line-height: 1.15; letter-spacing: -0.02em;
+  }
+  .kpi-sub { font-size: 0.75rem; color: var(--color-muted-foreground); }
 
-  .search-panel {
-    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px;
-    padding: 14px; margin-bottom: 14px; position: sticky; top: 8px; z-index: 20;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  /* Proportional Survival Ratio Strip */
+  .ratio-card {
+    background: var(--color-card); border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: var(--space-4);
+    display: flex; flex-direction: column; gap: 8px;
   }
-  .search-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .search-input-wrap { flex: 1; min-width: 240px; position: relative; }
-  .search-input {
-    width: 100%; height: 44px; background: var(--bg); border: 1.5px solid var(--border-strong);
-    border-radius: 9px; padding: 0 40px 0 14px; color: var(--text); font-size: 15px; font-weight: 500;
-    outline: none; font-family: inherit;
-  }
-  .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.22); }
-  .clear-x {
-    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
-    background: transparent; border: none; color: var(--text-2); font-size: 18px; cursor: pointer; display: none;
-  }
-  select.sel {
-    height: 44px; background: var(--bg); border: 1px solid var(--border-strong); color: var(--text);
-    border-radius: 9px; padding: 0 10px; font-size: 13px; font-family: inherit; max-width: 190px;
-  }
-  .quick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 11.5px; color: var(--text-3); }
-  .qtag {
-    background: var(--elevated); border: 1px solid var(--border); color: var(--text-2);
-    border-radius: 6px; padding: 3px 8px; font-size: 11.5px; cursor: pointer;
-  }
-  .qtag:hover { color: var(--text); border-color: var(--accent); }
-
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
-  .chip {
-    background: var(--elevated); border: 1px solid var(--border); color: var(--text-2);
-    border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
-  }
-  .chip.active { background: var(--accent-soft); border-color: var(--accent); color: #93c5fd; }
-
-  .status-bar {
+  .ratio-head {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-    font-size: 12.5px; color: var(--text-2); margin: 10px 2px 12px;
+    font-size: 0.8125rem;
   }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 11px; }
-  .card {
-    background: var(--surface); border: 1px solid var(--border); border-left: 4px solid #64748b;
-    border-radius: 10px; padding: 13px 14px; display: flex; flex-direction: column; gap: 7px;
+  .ratio-title { font-weight: 600; color: var(--color-secondary-fg); display: inline-flex; align-items: center; gap: 6px; }
+  .ratio-nums { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-muted-foreground); }
+  .ratio-bar {
+    height: 10px; width: 100%; border-radius: 999px; overflow: hidden;
+    display: flex; background: var(--color-muted); gap: 2px;
   }
-  .card.st-SURVIVED { border-left-color: #10b981; }
-  .card.st-PARTIAL { border-left-color: #f59e0b; }
-  .card.st-CUT, .card.st-DEAD { border-left-color: #ef4444; }
-  .card.st-POLICY { border-left-color: #64748b; }
-  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .proj { font-weight: 700; font-size: 14px; line-height: 1.4; word-break: keep-all; }
-  .badge { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
-  .badge.st-SURVIVED { background: rgba(16,185,129,0.16); color: #34d399; }
-  .badge.st-PARTIAL { background: rgba(245,158,11,0.16); color: #fbbf24; }
-  .badge.st-CUT, .badge.st-DEAD { background: rgba(239,68,68,0.16); color: #f87171; }
-  .badge.st-POLICY { background: rgba(100,116,139,0.2); color: #cbd5e1; }
-  .code { font-family: var(--mono); font-size: 11px; background: var(--elevated); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; color: #93c5fd; margin-left: 4px; }
-  .meta { font-size: 12px; color: var(--text-2); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .tag-cat { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: rgba(59,130,246,0.15); color: #93c5fd; }
-  .tag-honam { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: rgba(251,113,133,0.16); color: #fda4af; }
-  .nums {
-    display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px;
-    background: var(--elevated); padding: 7px 10px; border-radius: 7px; flex-wrap: wrap;
-  }
-  .summ { font-size: 12.5px; line-height: 1.5; color: var(--text); }
-  .src {
-    background: var(--bg); border: 1px solid var(--border); border-radius: 7px;
-    padding: 7px 9px; font-size: 11.5px; color: var(--text-2); line-height: 1.45;
-  }
-  .actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
-  .actions .btn { padding: 4px 9px; font-size: 11.5px; }
-  mark { background: rgba(250,204,21,0.28); color: #fef08a; border-radius: 2px; padding: 0 2px; }
+  .ratio-seg { height: 100%; transition: width 320ms var(--ease-ui); }
+  .ratio-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.75rem; color: var(--color-secondary-fg); }
+  .leg-item { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+  .leg-dot { width: 9px; height: 9px; border-radius: 2px; flex: 0 0 auto; }
 
-  @media (max-width: 900px) {
-    .kpis { grid-template-columns: repeat(2, 1fr); }
-    .grid { grid-template-columns: 1fr; }
-    select.sel { max-width: none; flex: 1; }
+  /* Sticky Search & Filter Command Bar */
+  .command-bar {
+    position: sticky; top: 8px; z-index: 30;
+    background: var(--color-card); border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg); padding: 14px 16px;
+    margin-bottom: var(--space-4);
+    box-shadow: 0 12px 32px rgba(2, 6, 23, 0.55);
+  }
+  [data-theme="light"] .command-bar { box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); }
+
+  .controls-grid {
+    display: grid; grid-template-columns: minmax(260px, 1.8fr) minmax(170px, 0.75fr) minmax(170px, 0.75fr) minmax(140px, 0.6fr) auto;
+    gap: var(--space-2); align-items: end;
+  }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .field label {
+    font-size: 0.75rem; font-weight: 600; color: var(--color-secondary-fg);
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .kbd {
+    font-family: var(--font-mono); font-size: 0.6875rem; padding: 1px 5px;
+    border-radius: 4px; border: 1px solid var(--color-border);
+    background: var(--color-muted); color: var(--color-muted-foreground);
+  }
+  .input-wrap { position: relative; display: flex; align-items: center; }
+  .input-icon {
+    position: absolute; left: 13px; color: var(--color-muted-foreground); pointer-events: none;
+    display: inline-flex;
+  }
+  .search-input {
+    width: 100%; height: 44px; padding: 0 42px 0 40px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--color-border);
+    background: var(--color-background); color: var(--color-foreground);
+    font-family: inherit; font-size: 0.9375rem; font-weight: 500;
+    transition: border-color 160ms var(--ease-ui);
+  }
+  .search-input::placeholder { color: var(--color-muted-foreground); }
+  .search-input:focus { border-color: var(--color-info); }
+  .clear-btn {
+    position: absolute; right: 4px; width: 36px; height: 36px;
+    border-radius: 8px; border: none; background: transparent;
+    color: var(--color-muted-foreground); cursor: pointer;
+    display: none; align-items: center; justify-content: center;
+  }
+  .clear-btn:hover { background: var(--color-muted); color: var(--color-foreground); }
+
+  select.ctrl-select {
+    width: 100%; height: 44px; padding: 0 10px;
+    border-radius: var(--radius-md); border: 1.5px solid var(--color-border);
+    background: var(--color-background); color: var(--color-foreground);
+    font-family: inherit; font-size: 0.875rem; cursor: pointer;
+  }
+
+  /* Quick Tag Row & Filter Chips */
+  .quick-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin-top: var(--space-3);
+  }
+  .quick-label { font-size: 0.75rem; font-weight: 600; color: var(--color-muted-foreground); margin-right: 4px; }
+  .qbtn {
+    min-height: 32px; padding: 0 10px; border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-subtle); background: var(--color-muted);
+    color: var(--color-secondary-fg); font-family: inherit; font-size: 0.75rem; font-weight: 500;
+    cursor: pointer; white-space: nowrap;
+    transition: background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui), color 150ms var(--ease-ui);
+  }
+  .qbtn:hover { background: var(--color-hover); border-color: var(--color-info-border); color: var(--color-foreground); }
+
+  .chip-row {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: var(--space-3); padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border-subtle);
+  }
+  .chip {
+    min-height: 38px; padding: 0 12px; border-radius: 999px;
+    border: 1px solid var(--color-border-subtle); background: var(--color-primary);
+    color: var(--color-secondary-fg); font-family: inherit; font-size: 0.8125rem; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui), color 150ms var(--ease-ui);
+  }
+  .chip:hover { background: var(--color-hover); border-color: var(--color-border); color: var(--color-foreground); }
+  .chip[aria-pressed="true"] {
+    background: var(--color-info-bg); border-color: var(--color-info); color: var(--color-info-fg);
+  }
+  .chip .cnt {
+    font-family: var(--font-mono); font-size: 0.75rem; opacity: 0.85;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Toolbar above results */
+  .results-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: var(--space-3); margin-bottom: var(--space-3);
+  }
+  .results-meta { font-size: 0.875rem; color: var(--color-secondary-fg); }
+  .results-meta strong { color: var(--color-foreground); font-family: var(--font-mono); }
+  .view-toggle {
+    display: inline-flex; border: 1px solid var(--color-border); border-radius: var(--radius-md);
+    overflow: hidden; background: var(--color-primary);
+  }
+  .view-toggle button {
+    min-height: 38px; padding: 0 12px; border: none; background: transparent;
+    color: var(--color-muted-foreground); font-family: inherit; font-size: 0.8125rem; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+  }
+  .view-toggle button[aria-pressed="true"] {
+    background: var(--color-muted); color: var(--color-foreground);
+  }
+
+  /* Cards View */
+  .card-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: var(--space-3);
+  }
+  .item-card {
+    background: var(--color-card); border: 1px solid var(--color-border-subtle);
+    border-left: 4px solid var(--color-border);
+    border-radius: var(--radius-lg); padding: 15px 16px;
+    display: flex; flex-direction: column; gap: 10px;
+    transition: border-color 160ms var(--ease-ui), background-color 160ms var(--ease-ui);
+  }
+  .item-card:hover { border-color: var(--color-border); }
+  .item-card.st-SURVIVED { border-left-color: var(--color-accent); }
+  .item-card.st-PARTIAL { border-left-color: var(--color-warning); }
+  .item-card.st-CUT, .item-card.st-DEAD { border-left-color: var(--color-destructive); }
+  .item-card.st-POLICY { border-left-color: var(--color-muted-foreground); }
+
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .proj-title {
+    font-size: 0.96875rem; font-weight: 700; line-height: 1.4;
+    word-break: keep-all; min-width: 0; color: var(--color-foreground);
+  }
+  .code-badge {
+    display: inline-block; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+    padding: 1px 6px; margin-left: 5px; border-radius: 4px; vertical-align: middle;
+    background: var(--color-muted); border: 1px solid var(--color-border-subtle); color: var(--color-info-fg);
+    white-space: nowrap;
+  }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px;
+    font-size: 0.75rem; font-weight: 700; white-space: nowrap; flex: 0 0 auto;
+    border: 1px solid transparent; font-variant-numeric: tabular-nums;
+  }
+  .status-pill.st-SURVIVED { background: var(--color-accent-bg); color: var(--color-accent-fg); border-color: var(--color-accent-border); }
+  .status-pill.st-PARTIAL { background: var(--color-warning-bg); color: var(--color-warning-fg); border-color: var(--color-warning-border); }
+  .status-pill.st-CUT, .status-pill.st-DEAD { background: var(--color-destructive-bg); color: var(--color-destructive-fg); border-color: var(--color-destructive-border); }
+  .status-pill.st-POLICY { background: var(--color-muted); color: var(--color-secondary-fg); border-color: var(--color-border); }
+
+  .meta-line {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    font-size: 0.8125rem; color: var(--color-secondary-fg);
+  }
+  .pill-tag {
+    font-size: 0.75rem; font-weight: 600; padding: 2px 7px; border-radius: 5px;
+    white-space: nowrap; background: var(--color-muted); color: var(--color-secondary-fg);
+    border: 1px solid var(--color-border-subtle);
+  }
+  .pill-tag.office { background: var(--color-info-bg); color: var(--color-info-fg); border-color: var(--color-info-border); }
+  .pill-tag.honam { background: var(--color-honam-bg); color: var(--color-honam-fg); border-color: transparent; }
+
+  .amount-strip {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    background: var(--color-muted); border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md); padding: 9px 12px;
+  }
+  .amt-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .amt-lbl { font-size: 0.75rem; color: var(--color-muted-foreground); font-weight: 500; }
+  .amt-val { font-family: var(--font-mono); font-size: 0.875rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .amt-val.pos { color: var(--color-accent-fg); }
+  .amt-val.neg { color: var(--color-destructive-fg); }
+  .amt-val.warn { color: var(--color-warning-fg); }
+
+  .summary-text { font-size: 0.875rem; line-height: 1.55; color: var(--color-foreground); margin: 0; }
+
+  .citation-box {
+    background: var(--color-background); border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-sm); padding: 9px 11px;
+    font-size: 0.78125rem; color: var(--color-secondary-fg); line-height: 1.5;
+  }
+  .citation-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .page-tag {
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700;
+    padding: 1px 6px; border-radius: 4px;
+    background: var(--color-muted); color: var(--color-info-fg); border: 1px solid var(--color-info-border);
+  }
+  .quote-txt { margin-top: 4px; color: var(--color-muted-foreground); word-break: break-word; }
+
+  .card-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: auto; padding-top: 2px; }
+
+  /* Compact Table View */
+  .table-wrap {
+    width: 100%; overflow-x: auto; background: var(--color-card);
+    border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg);
+  }
+  table.audit-table {
+    width: 100%; border-collapse: collapse; font-size: 0.875rem; text-align: left;
+  }
+  table.audit-table th {
+    background: var(--color-muted); color: var(--color-secondary-fg);
+    font-size: 0.75rem; font-weight: 700; padding: 11px 12px;
+    border-bottom: 1px solid var(--color-border); white-space: nowrap;
+  }
+  table.audit-table td {
+    padding: 11px 12px; border-bottom: 1px solid var(--color-border-subtle);
+    vertical-align: top; color: var(--color-foreground);
+  }
+  table.audit-table tr:hover td { background: var(--color-muted); }
+  .td-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 0.8125rem; }
+
+  /* Pagination / Empty State / Toast */
+  .load-more-wrap { display: flex; justify-content: center; margin-top: var(--space-5); }
+  .empty-state {
+    background: var(--color-card); border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg); padding: 36px 20px; text-align: center;
+    color: var(--color-secondary-fg);
+  }
+  .toast {
+    position: fixed; right: 20px; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 60;
+    background: var(--color-primary); color: var(--color-foreground);
+    border: 1px solid var(--color-accent); border-radius: var(--radius-md);
+    padding: 11px 16px; font-size: 0.875rem; font-weight: 600;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    display: none; align-items: center; gap: 8px;
+  }
+  .toast.show { display: inline-flex; }
+  mark { background: var(--color-mark-bg); color: var(--color-mark-fg); border-radius: 3px; padding: 0 2px; }
+
+  /* Responsive Breakpoints (375px / 768px / 1024px / 1440px) */
+  @media (max-width: 1080px) {
+    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .controls-grid { grid-template-columns: 1fr 1fr; }
+    .field-search { grid-column: 1 / -1; }
+  }
+  @media (max-width: 680px) {
+    :root { --sticky-offset: 230px; }
+    .command-bar { position: static; box-shadow: none; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .controls-grid { grid-template-columns: 1fr; }
+    .card-grid { grid-template-columns: 1fr; }
+    .amount-strip { grid-template-columns: 1fr; }
+    .header-actions { width: 100%; }
+    .header-actions .btn { flex: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div>
-      <div class="brand">Daon 321 · 2027 예산안 결과 전용 검색창 <em>158p 전수 탑재</em></div>
-      <div class="subhead" id="scopeDesc">2027년도 예산안 수정안(158p, 17개 회계 검산 완료) + 기금운용계획안 수정안(64p) + 우리 의원실 177건 전수 생사 판정</div>
+<a class="skip-link" href="#resultsSection">검색 결과로 바로가기</a>
+
+<div class="container">
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-row">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+        </span>
+        <h1 class="title">Daon 321 · 2027 예산안 수정안 생사 판독기</h1>
+        <span class="ver-pill">158p 전수 · 17개 회계 검산 완료</span>
+      </div>
+      <p class="subtitle" id="scopeDesc">2027년도 예산안 수정안(일반·특별회계 전수) + 기금운용계획안 수정안 + 의원실 요구 177건 통합 판정</p>
     </div>
-    <div class="nav-links">
-      <button class="btn primary" onclick="downloadCsv()">📥 현재 검색결과 CSV</button>
-      <a class="btn" href="./2027_budget_amendment.json" target="_blank">🧩 원본 구조화 JSON</a>
-      <a class="btn" href="./">🕸️ Daon 321 그래프 뷰</a>
-    </div>
+
+    <nav class="header-actions" aria-label="도구 및 이동">
+      <button type="button" class="btn btn-primary" onclick="downloadCsv()">
+        <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>검색결과 CSV</span>
+      </button>
+      <a class="btn" href="./2027_budget_amendment.json" target="_blank" rel="noopener">
+        <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M10 13l-2 2 2 2"/><path d="M14 13l2 2-2 2"/></svg>
+        <span>원본 JSON</span>
+      </a>
+      <a class="btn" href="./">
+        <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><line x1="8.6" y1="7.5" x2="10.8" y2="15.2"/><line x1="15.4" y1="7.5" x2="13.2" y2="15.2"/><line x1="9" y1="6" x2="15" y2="6"/></svg>
+        <span>그래프 뷰</span>
+      </a>
+      <button type="button" class="btn btn-icon" id="themeBtn" onclick="toggleTheme()" aria-label="라이트/다크 테마 전환" title="테마 전환">
+        <svg class="ic" id="themeIcon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+    </nav>
   </header>
 
-  <div class="kpis" id="kpis"></div>
-
-  <section class="search-panel">
-    <div class="search-row">
-      <div class="search-input-wrap">
-        <input id="qInput" class="search-input" placeholder="사업명, 사업코드(5461-302), 부처, 지역명, 의원실 검색 (공백으로 여러 키워드 AND 검색)…" autofocus />
-        <button id="clearBtn" class="clear-x" onclick="clearSearch()" title="지우기">×</button>
+  <section aria-label="의원실 예산 생사 요약">
+    <div class="kpi-grid" id="kpis"></div>
+    <div class="ratio-card" id="ratioCard" aria-label="의원실 177건 판정 비율">
+      <div class="ratio-head">
+        <span class="ratio-title">
+          <svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          의원실 요구 177건 최종 판정 분포
+        </span>
+        <span class="ratio-nums" id="totalsBar"></span>
       </div>
-      <select id="minSel" class="sel" onchange="render()"><option value="">전체 소관 부처</option></select>
-      <select id="reqSel" class="sel" onchange="render()">
-        <option value="">전체 의원실/출처</option>
-        <option value="복지">전진숙(복지위·증액서식)</option>
-        <option value="주철현">주철현 의원실 (여수)</option>
-        <option value="박지원">박지원 의원실 (해남·완도·진도)</option>
-        <option value="이개호">이개호 의원실 (담양·함평·영광·장성)</option>
-        <option value="김문수">김문수 의원실 (순천)</option>
-        <option value="정진욱">정진욱 의원실 (광주 동남갑)</option>
-        <option value="문금주">문금주 의원실 (고흥·보성·장흥·강진)</option>
-      </select>
-      <button class="btn" style="height:44px;" onclick="resetAll()">전체 초기화</button>
+      <div class="ratio-bar" id="ratioBar" role="img" aria-label="생존, 부분생존, 탈락 및 역감액 비율 막대"></div>
+      <div class="ratio-legend" id="ratioLegend"></div>
     </div>
-    <div class="quick-row">
-      <span>빠른 검색:</span>
-      <span class="qtag" onclick="quickQ('광주 북구')">광주 북구</span>
-      <span class="qtag" onclick="quickQ('생계급여')">생계급여</span>
-      <span class="qtag" onclick="quickQ('장애인')">장애인</span>
-      <span class="qtag" onclick="quickQ('통합지원')">통합돌봄</span>
-      <span class="qtag" onclick="quickQ('광주군공항')">광주군공항</span>
-      <span class="qtag" onclick="quickQ('여수')">여수</span>
-      <span class="qtag" onclick="quickQ('순천')">순천</span>
-      <span class="qtag" onclick="quickQ('진도')">진도</span>
-      <span class="qtag" onclick="quickQ('완도')">완도</span>
-      <span class="qtag" onclick="quickQ('담양')">담양</span>
-      <span class="qtag" onclick="quickQ('함평')">함평</span>
-      <span class="qtag" onclick="quickQ('강진')">강진</span>
-      <span class="qtag" onclick="quickQ('아시아문화')">아시아문화</span>
-    </div>
-    <div class="chips" id="chips"></div>
   </section>
 
-  <div class="status-bar">
-    <div id="resultInfo">데이터 불러오는 중…</div>
-    <div id="totalsBar" style="font-family:var(--mono);font-size:11.5px;color:var(--text-3);"></div>
-  </div>
-  <div class="grid" id="grid"></div>
+  <section class="command-bar" aria-label="예산 검색 및 필터">
+    <div class="controls-grid">
+      <div class="field field-search">
+        <label for="qInput">
+          <span>사업명 · 사업코드 · 부처 · 지역명 통합 검색 (공백 = 다중 AND)</span>
+          <span class="kbd" aria-hidden="true">/</span>
+        </label>
+        <div class="input-wrap">
+          <span class="input-icon" aria-hidden="true">
+            <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input id="qInput" class="search-input" type="search" autocomplete="off"
+                 placeholder="예: 생계급여, 광주 북구, 여수, 5461-302, 복지부 돌봄…" />
+          <button type="button" id="clearBtn" class="clear-btn" onclick="clearSearch()" aria-label="검색어 지우기">
+            <svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="minSel">소관 부처</label>
+        <select id="minSel" class="ctrl-select" onchange="resetPageAndRender()"><option value="">전체 소관 부처</option></select>
+      </div>
+
+      <div class="field">
+        <label for="reqSel">의원실 / 출처</label>
+        <select id="reqSel" class="ctrl-select" onchange="resetPageAndRender()">
+          <option value="">전체 의원실·출처</option>
+          <option value="복지">전진숙 (복지위·증액서식)</option>
+          <option value="주철현">주철현 의원실 (여수)</option>
+          <option value="박지원">박지원 의원실 (해남·완도·진도)</option>
+          <option value="이개호">이개호 의원실 (담양·함평·영광·장성)</option>
+          <option value="김문수">김문수 의원실 (순천)</option>
+          <option value="정진욱">정진욱 의원실 (광주 동남갑)</option>
+          <option value="문금주">문금주 의원실 (고흥·보성·장흥·강진)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="sortSel">정렬 기준</label>
+        <select id="sortSel" class="ctrl-select" onchange="resetPageAndRender()">
+          <option value="rank">판정 우선순</option>
+          <option value="add_desc">증액 큰 순</option>
+          <option value="cut_desc">감액 큰 순</option>
+          <option value="page_asc">원문 페이지순</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn" onclick="resetAll()" title="모든 필터 초기화">
+        <svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>초기화</span>
+      </button>
+    </div>
+
+    <div class="quick-bar" aria-label="빠른 지역·현안 검색">
+      <span class="quick-label">빠른 검색</span>
+      <button type="button" class="qbtn" onclick="quickQ('광주 북구')">광주 북구</button>
+      <button type="button" class="qbtn" onclick="quickQ('생계급여')">생계급여</button>
+      <button type="button" class="qbtn" onclick="quickQ('장애인')">장애인</button>
+      <button type="button" class="qbtn" onclick="quickQ('통합지원')">통합돌봄</button>
+      <button type="button" class="qbtn" onclick="quickQ('광주군공항')">광주군공항</button>
+      <button type="button" class="qbtn" onclick="quickQ('여수')">여수</button>
+      <button type="button" class="qbtn" onclick="quickQ('순천')">순천</button>
+      <button type="button" class="qbtn" onclick="quickQ('진도')">진도</button>
+      <button type="button" class="qbtn" onclick="quickQ('완도')">완도</button>
+      <button type="button" class="qbtn" onclick="quickQ('담양')">담양</button>
+      <button type="button" class="qbtn" onclick="quickQ('함평')">함평</button>
+      <button type="button" class="qbtn" onclick="quickQ('강진')">강진</button>
+      <button type="button" class="qbtn" onclick="quickQ('아시아문화')">아시아문화</button>
+    </div>
+
+    <div class="chip-row" id="chips" role="group" aria-label="카테고리 및 상태 필터"></div>
+  </section>
+
+  <main id="resultsSection">
+    <div class="results-bar">
+      <div class="results-meta" id="resultInfo" aria-live="polite" aria-atomic="true">데이터 불러오는 중…</div>
+      <div class="view-toggle" role="group" aria-label="보기 방식 전환">
+        <button type="button" id="vCard" aria-pressed="true" onclick="setViewMode('card')">
+          <svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>카드</span>
+        </button>
+        <button type="button" id="vTable" aria-pressed="false" onclick="setViewMode('table')">
+          <svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <span>표</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="resultsContainer"></div>
+    <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+      <button type="button" class="btn" id="loadMoreBtn" onclick="loadMore()">결과 더 보기</button>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24" style="color:var(--color-accent-fg);"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastText">복사되었습니다</span>
 </div>
 
 <script>
+const ICONS = {
+  check: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>',
+  alert: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  xcircle: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+  trendDown: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>',
+  info: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+  copy: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  file: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+  pin: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+  layers: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+  target: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',
+  up: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
+  heart: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+  bookmark: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+  swap: '<svg class="ic ic-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+};
+
 let DATA = null;
 let curFilter = 'OFFICE';
+let viewMode = 'card';
+let pageLimit = 80;
 let lastFiltered = [];
+let toastTimer = null;
 
 const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+function cleanLabel(s) {
+  return String(s || '').replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]+\s*/u, '').trim();
+}
+
+function statusIcon(status) {
+  if (status === 'SURVIVED') return ICONS.check;
+  if (status === 'PARTIAL') return ICONS.alert;
+  if (status === 'CUT') return ICONS.trendDown;
+  if (status === 'DEAD') return ICONS.xcircle;
+  return ICONS.info;
+}
+
+function parseDeltaNum(it) {
+  const m = String(it.delta_text || '').match(/([+△\-]?)([\d,]+(?:\.\d+)?)\s*백만원/);
+  if (!m) return 0;
+  const v = parseFloat(m[2].replace(/,/g, '')) || 0;
+  return (m[1] === '△' || m[1] === '-') ? -v : v;
+}
 
 function hi(text, terms) {
   let out = esc(text);
@@ -201,11 +721,29 @@ function hi(text, terms) {
   return out;
 }
 
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  document.getElementById('toastText').textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function toggleTheme() {
+  const root = document.documentElement;
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  try { localStorage.setItem('daon_budget_theme', next); } catch (_) {}
+  document.getElementById('themeIcon').innerHTML = next === 'dark' ? ICONS.sun : ICONS.moon;
+}
+
 function matchQuery(it, terms) {
   if (!terms.length) return true;
-  const hay = `${it.project} ${it.sub} ${it.code} ${it.ministry} ${it.account} ${it.requester} ${it.summary} ${it.source_file} ${it.pdf_quote}`.toLowerCase();
-  const hayNoDash = hay.replace(/-/g, '');
-  return terms.every(t => hay.includes(t) || hayNoDash.includes(t.replace(/-/g, '')));
+  if (!it._hay) {
+    it._hay = `${it.project} ${it.sub} ${it.code} ${it.ministry} ${it.account} ${it.requester} ${it.summary} ${it.source_file} ${it.pdf_quote}`.toLowerCase();
+    it._hayNoDash = it._hay.replace(/-/g, '');
+  }
+  return terms.every(t => it._hay.includes(t) || it._hayNoDash.includes(t.replace(/-/g, '')));
 }
 
 function matchReqFilter(it, reqVal) {
@@ -215,61 +753,103 @@ function matchReqFilter(it, reqVal) {
   return hay.includes(reqVal.toLowerCase());
 }
 
-function setFilter(f) { curFilter = f; renderChips(); render(); }
+function resetPageAndRender() { pageLimit = 80; render(); }
+function setFilter(f) { curFilter = f; pageLimit = 80; renderKpis(); renderChips(); render(); }
+function setViewMode(m) {
+  viewMode = m;
+  document.getElementById('vCard').setAttribute('aria-pressed', String(m === 'card'));
+  document.getElementById('vTable').setAttribute('aria-pressed', String(m === 'table'));
+  render();
+}
 function quickQ(txt) {
   document.getElementById('qInput').value = txt;
   curFilter = 'ALL';
+  pageLimit = 80;
+  renderKpis();
   renderChips();
   render();
 }
-function clearSearch() { document.getElementById('qInput').value = ''; render(); document.getElementById('qInput').focus(); }
+function clearSearch() {
+  document.getElementById('qInput').value = '';
+  resetPageAndRender();
+  document.getElementById('qInput').focus();
+}
 function resetAll() {
   document.getElementById('qInput').value = '';
   document.getElementById('minSel').value = '';
   document.getElementById('reqSel').value = '';
+  document.getElementById('sortSel').value = 'rank';
   curFilter = 'OFFICE';
+  pageLimit = 80;
+  renderKpis();
   renderChips();
   render();
 }
+function loadMore() { pageLimit += 100; render(); }
 
 function renderKpis() {
   const s = DATA.stats || {};
-  document.getElementById('kpis').innerHTML = `
-    <div class="kpi" onclick="setFilter('OFFICE_SURVIVED')"><div class="k">🟢 우리 사업 생존</div><div class="v" style="color:var(--green);">${s.survived}건</div><div class="d">의원실 177건 중 확정 반영</div></div>
-    <div class="kpi" onclick="setFilter('OFFICE_PARTIAL')"><div class="k">🟡 부분생존·확인</div><div class="v" style="color:var(--amber);">${s.partial}건</div><div class="d">총액증액·유사내역 배정확인</div></div>
-    <div class="kpi" onclick="setFilter('OFFICE_DEAD')"><div class="k">🔴 탈락·역감액</div><div class="v" style="color:var(--red);">${(s.dead||0)+(s.cut||0)}건</div><div class="d">탈락 ${s.dead} · 역감액 ${s.cut}</div></div>
-    <div class="kpi" onclick="setFilter('HONAM')"><div class="k">🗺️ 전남·광주·호남</div><div class="v" style="color:#fda4af;">${s.honam_total}건+</div><div class="d">수정안 내 지역 명시 사업</div></div>
-    <div class="kpi" onclick="setFilter('ALL')"><div class="k">📚 수정안 전체 DB</div><div class="v" style="color:#60a5fa;">${(s.total_records||0).toLocaleString()}건</div><div class="d">증액 ${s.budget_add_total} · 감액 ${s.budget_cut_total} · 부대 ${s.budae_total}</div></div>
-  `;
+  const deadTotal = (s.dead || 0) + (s.cut || 0);
+  const cards = [
+    { key: 'OFFICE_SURVIVED', label: '우리 사업 생존', val: `${s.survived}건`, sub: '의원실 177건 중 확정 반영', color: 'var(--color-accent-fg)', icon: ICONS.check },
+    { key: 'OFFICE_PARTIAL', label: '부분생존 · 확인', val: `${s.partial}건`, sub: '총액증액·세부배정 확인', color: 'var(--color-warning-fg)', icon: ICONS.alert },
+    { key: 'OFFICE_DEAD', label: '탈락 · 역감액', val: `${deadTotal}건`, sub: `탈락 ${s.dead} · 역감액 ${s.cut}`, color: 'var(--color-destructive-fg)', icon: ICONS.xcircle },
+    { key: 'HONAM', label: '전남 · 광주 · 호남', val: `${s.honam_total}건+`, sub: '수정안 내 지역 명시 사업', color: 'var(--color-honam-fg)', icon: ICONS.pin },
+    { key: 'ALL', label: '수정안 전체 DB', val: `${(s.total_records || 0).toLocaleString()}건`, sub: `증액 ${s.budget_add_total} · 감액 ${s.budget_cut_total}`, color: 'var(--color-info-fg)', icon: ICONS.layers },
+  ];
+  document.getElementById('kpis').innerHTML = cards.map(c => `
+    <button type="button" class="kpi-card" aria-pressed="${curFilter === c.key}" onclick="setFilter('${c.key}')">
+      <span class="kpi-head"><span>${c.label}</span><span style="color:${c.color};">${c.icon}</span></span>
+      <span class="kpi-val" style="color:${c.color};">${c.val}</span>
+      <span class="kpi-sub">${c.sub}</span>
+    </button>
+  `).join('');
+
+  const tot = Math.max(1, s.office_total || 177);
+  const segs = [
+    { label: '생존 확정', n: s.survived || 0, color: 'var(--color-accent)' },
+    { label: '부분생존·확인', n: s.partial || 0, color: 'var(--color-warning)' },
+    { label: '탈락·역감액', n: deadTotal, color: 'var(--color-destructive)' },
+    { label: '정책질의', n: s.policy || 0, color: 'var(--color-muted-foreground)' },
+  ];
+  document.getElementById('ratioBar').innerHTML = segs.map(x =>
+    `<div class="ratio-seg" style="width:${(x.n / tot * 100).toFixed(2)}%;background:${x.color};" title="${x.label} ${x.n}건"></div>`
+  ).join('');
+  document.getElementById('ratioLegend').innerHTML = segs.map(x =>
+    `<span class="leg-item"><span class="leg-dot" style="background:${x.color};"></span>${x.label} <strong>${x.n}건</strong> (${(x.n / tot * 100).toFixed(1)}%)</span>`
+  ).join('');
+
   const ts = DATA.totals_summary || {};
-  document.getElementById('totalsBar').textContent = `예산총계 ${ts.budget_gov||''} → ${ts.budget_mod||''} (증액 ${ts.budget_add||''} / 감액 ${ts.budget_cut||''})`;
+  document.getElementById('totalsBar').textContent = `예산총계 ${ts.budget_gov || ''} → ${ts.budget_mod || ''}`;
 }
 
 function renderChips() {
   const s = DATA.stats || {};
   const list = [
-    ['OFFICE', `🎯 우리 의원실 (${s.office_total})`],
-    ['ALL', `📚 전체 검색 (${(s.total_records||0).toLocaleString()})`],
-    ['OFFICE_SURVIVED', `🟢 생존 (${s.survived})`],
-    ['OFFICE_PARTIAL', `🟡 부분생존·확인 (${s.partial})`],
-    ['OFFICE_DEAD', `🔴 탈락·역감액 (${(s.dead||0)+(s.cut||0)})`],
-    ['BUDGET_ADD', `🏛️ 2027 증액 전수 (${s.budget_add_total})`],
-    ['BUDGET_CUT', `✂️ 2027 감액 전수 (${s.budget_cut_total})`],
-    ['HONAM', `🗺️ 전남·광주·호남`],
-    ['BOKJI', `🏥 보건복지·돌봄`],
-    ['BUDAE', `📌 부대의견 (${s.budae_total})`],
-    ['ETC_CHANGE', `🔄 목·명칭변경 (${s.etc_total})`],
-    ['FUND_PDF', `📄 기금주요 (${s.fund_highlights})`],
+    ['OFFICE', ICONS.target, '우리 의원실', s.office_total],
+    ['ALL', ICONS.layers, '전체 검색', s.total_records],
+    ['OFFICE_SURVIVED', ICONS.check, '생존 확정', s.survived],
+    ['OFFICE_PARTIAL', ICONS.alert, '부분생존·확인', s.partial],
+    ['OFFICE_DEAD', ICONS.xcircle, '탈락·역감액', (s.dead || 0) + (s.cut || 0)],
+    ['BUDGET_ADD', ICONS.up, '2027 증액 전수', s.budget_add_total],
+    ['BUDGET_CUT', ICONS.trendDown, '2027 감액 전수', s.budget_cut_total],
+    ['HONAM', ICONS.pin, '전남·광주·호남', null],
+    ['BOKJI', ICONS.heart, '보건복지·돌봄', null],
+    ['BUDAE', ICONS.bookmark, '부대의견', s.budae_total],
+    ['ETC_CHANGE', ICONS.swap, '목·명칭변경', s.etc_total],
+    ['FUND_PDF', ICONS.file, '기금주요', s.fund_highlights],
   ];
-  document.getElementById('chips').innerHTML = list.map(([k, lbl]) =>
-    `<button class="chip ${curFilter===k?'active':''}" onclick="setFilter('${k}')">${lbl}</button>`
-  ).join('');
+  document.getElementById('chips').innerHTML = list.map(([k, ic, lbl, cnt]) => `
+    <button type="button" class="chip" aria-pressed="${curFilter === k}" onclick="setFilter('${k}')">
+      ${ic}<span>${lbl}</span>${cnt !== null ? `<span class="cnt">${Number(cnt).toLocaleString()}</span>` : ''}
+    </button>
+  `).join('');
 }
 
 function buildCitation(it) {
   const pg = it.pdf_page ? ` P${it.pdf_page}` : '';
   return [
-    `[${it.status_label}] ${it.project}${it.code ? ' (' + it.code + ')' : ''}`,
+    `[${cleanLabel(it.status_label)}] ${it.project}${it.code ? ' (' + it.code + ')' : ''}`,
     `- 소관/회계: ${it.ministry || '-'} / ${it.account || '-'}`,
     `- 요구(정부안) → 최종반영: ${it.req_amt || '-'} → ${it.delta_text || '-'}`,
     `- 판정요약: ${it.summary || '-'}`,
@@ -279,16 +859,15 @@ function buildCitation(it) {
   ].join('\n');
 }
 
-function copyCit(id, btn) {
+function copyCit(id) {
   const it = DATA.items.find(x => x.id === id);
   if (!it) return;
   const txt = buildCitation(it);
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(() => {
-      const old = btn.textContent; btn.textContent = '복사됨 ✓';
-      setTimeout(() => { btn.textContent = old; }, 1400);
-    });
-  } else { prompt('복사하세요:', txt); }
+    navigator.clipboard.writeText(txt).then(() => showToast('출처 포함 판정 결과를 복사했습니다'));
+  } else {
+    prompt('아래 출처 포함 결과를 복사하세요:', txt);
+  }
 }
 
 function saveTxt(id) {
@@ -297,8 +876,10 @@ function saveTxt(id) {
   const blob = new Blob([buildCitation(it)], { type: 'text/plain;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `예산결과_${(it.code || it.id).replace(/[^a-zA-Z0-9가-힣_-]/g,'_')}.txt`;
-  a.click(); URL.revokeObjectURL(a.href);
+  a.download = `예산결과_${(it.code || it.id).replace(/[^a-zA-Z0-9가-힣_-]/g, '_')}.txt`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('출처 파일(.txt)을 저장했습니다');
 }
 
 function downloadCsv() {
@@ -306,22 +887,25 @@ function downloadCsv() {
   const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
   const lines = [headers.map(q).join(',')];
   for (const it of lastFiltered) {
-    lines.push([it.id, it.category, it.status_label, it.ministry, it.account, it.project, it.code, it.requester, it.req_amt, it.delta_text, it.summary, it.pdf_page || '', it.pdf_source].map(q).join(','));
+    lines.push([it.id, it.category, cleanLabel(it.status_label), it.ministry, it.account, it.project, it.code, it.requester, it.req_amt, it.delta_text, it.summary, it.pdf_page || '', it.pdf_source].map(q).join(','));
   }
   const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `2027_예산결과_검색_${lastFiltered.length}건.csv`;
-  a.click(); URL.revokeObjectURL(a.href);
+  a.download = `2027_예산결과_${lastFiltered.length}건.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast(`CSV 다운로드 완료 (${lastFiltered.length.toLocaleString()}건)`);
 }
 
 function render() {
   if (!DATA) return;
   const qRaw = (document.getElementById('qInput').value || '').trim();
-  document.getElementById('clearBtn').style.display = qRaw ? 'block' : 'none';
+  document.getElementById('clearBtn').style.display = qRaw ? 'inline-flex' : 'none';
   const terms = qRaw.toLowerCase().split(/\s+/).filter(Boolean);
   const minVal = document.getElementById('minSel').value;
   const reqVal = document.getElementById('reqSel').value;
+  const sortVal = document.getElementById('sortSel').value;
 
   const baseFilter = it => (!minVal || it.ministry === minVal) && matchReqFilter(it, reqVal) && matchQuery(it, terms);
   let rows = DATA.items.filter(it => {
@@ -340,75 +924,177 @@ function render() {
     return true;
   });
 
-  let extraMsg = '';
+  let extraHtml = '';
   if (terms.length > 0 && curFilter === 'OFFICE') {
     const allHits = DATA.items.filter(baseFilter).length;
     if (rows.length === 0 && allHits > 0) {
       rows = DATA.items.filter(baseFilter);
-      extraMsg = ` · 의원실 177건 시트에 없어 <b>2027 수정안 전체(${allHits}건)</b>에서 자동 검색됨`;
+      extraHtml = ` · 의원실 177건 시트에 없어 <strong>2027 수정안 전체(${allHits.toLocaleString()}건)</strong>에서 자동 검색됨`;
     } else if (allHits > rows.length) {
-      extraMsg = ` · <a href="#" style="color:#60a5fa;" onclick="setFilter('ALL');return false;">전체 DB 매칭 ${allHits}건 보기 →</a>`;
+      extraHtml = ` · <button type="button" style="background:none;border:none;color:var(--color-info-fg);font-weight:700;cursor:pointer;padding:0;font-family:inherit;text-decoration:underline;" onclick="setFilter('ALL')">전체 DB 매칭 ${allHits.toLocaleString()}건 모두 보기</button>`;
     }
   }
 
   const rank = it => it.category === 'OFFICE' ? (it.status === 'SURVIVED' ? 0 : (it.status === 'CUT' ? 1 : (it.status === 'PARTIAL' ? 2 : 3))) : (it.category === 'BUDGET_ADD' ? 4 : (it.category === 'BUDGET_CUT' ? 5 : (it.category === 'BUDAE' ? 6 : 7)));
-  rows.sort((a, b) => rank(a) - rank(b));
+  if (sortVal === 'add_desc') {
+    rows.sort((a, b) => (b._delta || 0) - (a._delta || 0));
+  } else if (sortVal === 'cut_desc') {
+    rows.sort((a, b) => (a._delta || 0) - (b._delta || 0));
+  } else if (sortVal === 'page_asc') {
+    rows.sort((a, b) => (a.pdf_page || 9999) - (b.pdf_page || 9999));
+  } else {
+    rows.sort((a, b) => rank(a) - rank(b));
+  }
   lastFiltered = rows;
 
-  const shown = rows.slice(0, 120);
-  document.getElementById('resultInfo').innerHTML = `검색 결과 <b>${rows.length.toLocaleString()}건</b>${rows.length > 120 ? ' (상위 120건 표시 — 검색어·부처로 좁히거나 CSV 다운로드)' : ''}${extraMsg}`;
+  const shown = rows.slice(0, pageLimit);
+  document.getElementById('resultInfo').innerHTML = `검색 결과 <strong>${rows.length.toLocaleString()}</strong>건 중 ${shown.length.toLocaleString()}건 표시${extraHtml}`;
 
+  const wrap = document.getElementById('loadMoreWrap');
+  if (rows.length > pageLimit) {
+    wrap.style.display = 'flex';
+    document.getElementById('loadMoreBtn').textContent = `결과 더 보기 (${(rows.length - pageLimit).toLocaleString()}건 남음)`;
+  } else {
+    wrap.style.display = 'none';
+  }
+
+  const box = document.getElementById('resultsContainer');
   if (!shown.length) {
-    document.getElementById('grid').innerHTML = `<div class="card" style="grid-column:1/-1;color:var(--text-2);">일치하는 사업이 없습니다. 필터를 <b>📚 전체 검색</b>으로 바꾸거나 키워드를 줄여 검색해 보세요.</div>`;
+    box.innerHTML = `<div class="empty-state"><p style="margin:0 0 8px;font-weight:700;color:var(--color-foreground);">일치하는 예산 항목이 없습니다</p><p style="margin:0 0 14px;font-size:0.875rem;">필터를 <strong>전체 검색</strong>으로 전환하거나 키워드를 줄여 다시 시도해 주세요.</p><button type="button" class="btn" onclick="setFilter('ALL')">전체 1,941건에서 검색</button></div>`;
     return;
   }
 
   const catLabel = { OFFICE: '의원실요구', BUDGET_ADD: '수정안 증액', BUDGET_CUT: '수정안 감액', BUDAE: '부대의견', ETC_CHANGE: '항목·명칭변경', FUND_PDF: '기금주요' };
-  document.getElementById('grid').innerHTML = shown.map(it => `
-    <div class="card st-${it.status}">
-      <div class="card-head">
-        <div class="proj">${hi(it.project, terms)}${it.code ? `<span class="code">${esc(it.code)}</span>` : ''}</div>
-        <span class="badge st-${it.status}">${esc(it.status_label)}</span>
+
+  if (viewMode === 'table') {
+    box.innerHTML = `
+      <div class="table-wrap">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>판정</th>
+              <th>소관 · 회계</th>
+              <th>사업명 / 세부내역</th>
+              <th>요구 / 정부안</th>
+              <th>최종 반영</th>
+              <th>출처</th>
+              <th>작업</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${shown.map(it => `
+              <tr>
+                <td><span class="status-pill st-${it.status}">${statusIcon(it.status)}<span>${esc(cleanLabel(it.status_label))}</span></span></td>
+                <td><div style="font-weight:600;">${hi(it.ministry || '-', terms)}</div><div style="font-size:0.75rem;color:var(--color-muted-foreground);">${esc(it.account || '-')}</div></td>
+                <td>
+                  <div style="font-weight:700;">${hi(it.project, terms)}${it.code ? `<span class="code-badge">${esc(it.code)}</span>` : ''}</div>
+                  <div style="font-size:0.8125rem;color:var(--color-secondary-fg);margin-top:3px;">${hi(it.summary, terms)}</div>
+                </td>
+                <td class="td-mono">${esc(it.req_amt || '-')}</td>
+                <td class="td-mono" style="font-weight:700;color:${it.status==='SURVIVED'?'var(--color-accent-fg)':(it.status==='CUT'||it.status==='DEAD'?'var(--color-destructive-fg)':'var(--color-warning-fg)')};">${esc(it.delta_text || '-')}</td>
+                <td class="td-mono">${it.pdf_page ? `<span class="page-tag">P.${it.pdf_page}</span>` : '-'}</td>
+                <td><button type="button" class="btn btn-sm" onclick="copyCit('${it.id}')" aria-label="출처 복사">${ICONS.copy}</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
       </div>
-      <div class="meta">
-        <span class="tag-cat">${catLabel[it.category] || it.category}</span>
-        ${it.is_honam ? '<span class="tag-honam">전남·광주</span>' : ''}
-        <span><b>${hi(it.ministry || '-', terms)}</b></span> · <span>${esc(it.account || '-')}</span> · <span>${hi(it.requester || '-', terms)}</span>
-      </div>
-      <div class="nums">
-        <span style="color:var(--text-2);">${it.category==='OFFICE'?'요구':'정부안'}: <b style="color:var(--text);">${esc(it.req_amt || '-')}</b></span>
-        <span style="color:var(--text-2);">최종: <b style="color:${it.status==='SURVIVED'?'var(--green)':(it.status==='CUT'||it.status==='DEAD'?'var(--red)':'var(--amber)')};">${esc(it.delta_text || '-')}</b></span>
-      </div>
-      <div class="summ">${hi(it.summary, terms)}</div>
-      <div class="src">
-        <div><b>📎 출처:</b> ${esc(it.source_file)} [${esc(it.source_sheet)}]${it.pdf_page ? ` <b>· 원문 P${it.pdf_page}</b>` : ''}</div>
-        <div style="margin-top:3px;color:var(--text-3);">${hi(it.pdf_quote, terms)}</div>
-      </div>
-      <div class="actions">
-        <button class="btn primary" onclick="copyCit('${it.id}', this)">📋 출처 포함 복사</button>
-        <button class="btn" onclick="saveTxt('${it.id}')">📎 출처 .txt 저장</button>
-      </div>
-    </div>
-  `).join('');
+    `;
+    return;
+  }
+
+  box.innerHTML = `<div class="card-grid">${shown.map(it => {
+    const valCls = it.status === 'SURVIVED' ? 'pos' : ((it.status === 'CUT' || it.status === 'DEAD') ? 'neg' : 'warn');
+    return `
+      <article class="item-card st-${it.status}">
+        <div class="card-top">
+          <div class="proj-title">${hi(it.project, terms)}${it.code ? `<span class="code-badge">${esc(it.code)}</span>` : ''}</div>
+          <span class="status-pill st-${it.status}">${statusIcon(it.status)}<span>${esc(cleanLabel(it.status_label))}</span></span>
+        </div>
+        <div class="meta-line">
+          <span class="pill-tag ${it.category === 'OFFICE' ? 'office' : ''}">${catLabel[it.category] || it.category}</span>
+          ${it.is_honam ? '<span class="pill-tag honam">전남·광주</span>' : ''}
+          <strong>${hi(it.ministry || '-', terms)}</strong>
+          <span aria-hidden="true">·</span>
+          <span>${esc(it.account || '-')}</span>
+          <span aria-hidden="true">·</span>
+          <span>${hi(it.requester || '-', terms)}</span>
+        </div>
+        <div class="amount-strip">
+          <div class="amt-col">
+            <span class="amt-lbl">${it.category === 'OFFICE' ? '의원실 요구액' : '정부안 금액'}</span>
+            <span class="amt-val">${esc(it.req_amt || '-')}</span>
+          </div>
+          <div class="amt-col">
+            <span class="amt-lbl">최종 반영 결과</span>
+            <span class="amt-val ${valCls}">${esc(it.delta_text || '-')}</span>
+          </div>
+        </div>
+        <p class="summary-text">${hi(it.summary, terms)}</p>
+        <div class="citation-box">
+          <div class="citation-row">
+            <strong>출처</strong>
+            <span>${esc(it.source_file)} [${esc(it.source_sheet)}]</span>
+            ${it.pdf_page ? `<span class="page-tag">원문 P.${it.pdf_page}</span>` : ''}
+          </div>
+          <div class="quote-txt">${hi(it.pdf_quote, terms)}</div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-sm" onclick="copyCit('${it.id}')">${ICONS.copy}<span>출처 포함 복사</span></button>
+          <button type="button" class="btn btn-sm" onclick="saveTxt('${it.id}')">${ICONS.file}<span>출처 .txt 저장</span></button>
+        </div>
+      </article>
+    `;
+  }).join('')}</div>`;
 }
 
-document.getElementById('qInput').addEventListener('input', render);
+// Keyboard shortcuts: '/' focuses search, 'Escape' clears search
+document.addEventListener('keydown', e => {
+  const input = document.getElementById('qInput');
+  if (e.key === '/' && document.activeElement !== input && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+    e.preventDefault();
+    input.focus();
+  } else if (e.key === 'Escape' && document.activeElement === input && input.value) {
+    clearSearch();
+  }
+});
 
-fetch('./budget_audit_2027.json?v=20261202_2210')
+let debounceTimer = null;
+document.getElementById('qInput').addEventListener('input', () => {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(resetPageAndRender, 90);
+});
+
+// Restore saved theme if user toggled it
+try {
+  const saved = localStorage.getItem('daon_budget_theme');
+  if (saved === 'light' || saved === 'dark') {
+    document.documentElement.setAttribute('data-theme', saved);
+    document.getElementById('themeIcon').innerHTML = saved === 'dark' ? ICONS.sun : ICONS.moon;
+  }
+} catch (_) {}
+
+fetch('./budget_audit_2027.json?v=20261202_2220')
   .then(r => r.json())
   .then(d => {
     DATA = d;
+    for (const it of DATA.items) { it._delta = parseDeltaNum(it); }
     document.getElementById('scopeDesc').textContent = `${d.pdf_scope} · 업데이트 ${d.updated_at}`;
     const mins = Array.from(new Set(d.items.map(x => x.ministry).filter(Boolean))).sort();
-    document.getElementById('minSel').innerHTML = `<option value="">전체 소관 부처 (${mins.length})</option>` + mins.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+    document.getElementById('minSel').innerHTML = `<option value="">전체 소관 (${mins.length})</option>` + mins.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
     renderKpis();
     renderChips();
     const q = new URLSearchParams(location.search).get('q');
-    if (q) { document.getElementById('qInput').value = q; curFilter = 'ALL'; renderChips(); }
+    if (q) {
+      document.getElementById('qInput').value = q;
+      curFilter = 'ALL';
+      renderKpis();
+      renderChips();
+    }
     render();
   })
   .catch(err => {
-    document.getElementById('resultInfo').textContent = '데이터 로딩 오류: ' + err;
+    document.getElementById('resultInfo').textContent = '데이터를 불러오지 못했습니다: ' + err;
   });
 </script>
 </body>
