@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+<title>Daon 321 — 2027 예산안·기금 수정안 결과 전용 검색창</title>
+<style>
+  :root {
+    --bg: #0b0e14; --surface: #121722; --elevated: #1a2130; --hover: #212a3d;
+    --border: rgba(148,163,184,0.16); --border-strong: rgba(148,163,184,0.32);
+    --text: #f1f5f9; --text-2: #94a3b8; --text-3: #64748b;
+    --accent: #3b82f6; --accent-soft: rgba(59,130,246,0.16);
+    --green: #34d399; --amber: #fbbf24; --red: #f87171;
+    --font: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", "Segoe UI", sans-serif;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 16px 16px 60px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+  }
+  .brand { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+  .brand em { font-style: normal; font-size: 11px; font-weight: 700; color: #93c5fd; background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; }
+  .subhead { font-size: 12px; color: var(--text-2); margin-top: 3px; }
+  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    background: var(--elevated); border: 1px solid var(--border); color: var(--text);
+    border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 5px; font-family: inherit;
+  }
+  .btn:hover { background: var(--hover); border-color: var(--border-strong); }
+  .btn.primary { background: var(--accent-soft); border-color: var(--accent); color: #93c5fd; }
+
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 14px; }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px; cursor: pointer; transition: border-color .15s, transform .1s;
+  }
+  .kpi:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+  .kpi .k { font-size: 11.5px; color: var(--text-2); font-weight: 600; }
+  .kpi .v { font-size: 22px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .kpi .d { font-size: 10.5px; color: var(--text-3); margin-top: 2px; }
+
+  .search-panel {
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px;
+    padding: 14px; margin-bottom: 14px; position: sticky; top: 8px; z-index: 20;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  .search-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .search-input-wrap { flex: 1; min-width: 240px; position: relative; }
+  .search-input {
+    width: 100%; height: 44px; background: var(--bg); border: 1.5px solid var(--border-strong);
+    border-radius: 9px; padding: 0 40px 0 14px; color: var(--text); font-size: 15px; font-weight: 500;
+    outline: none; font-family: inherit;
+  }
+  .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.22); }
+  .clear-x {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    background: transparent; border: none; color: var(--text-2); font-size: 18px; cursor: pointer; display: none;
+  }
+  select.sel {
+    height: 44px; background: var(--bg); border: 1px solid var(--border-strong); color: var(--text);
+    border-radius: 9px; padding: 0 10px; font-size: 13px; font-family: inherit; max-width: 190px;
+  }
+  .quick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 11.5px; color: var(--text-3); }
+  .qtag {
+    background: var(--elevated); border: 1px solid var(--border); color: var(--text-2);
+    border-radius: 6px; padding: 3px 8px; font-size: 11.5px; cursor: pointer;
+  }
+  .qtag:hover { color: var(--text); border-color: var(--accent); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .chip {
+    background: var(--elevated); border: 1px solid var(--border); color: var(--text-2);
+    border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .chip.active { background: var(--accent-soft); border-color: var(--accent); color: #93c5fd; }
+
+  .status-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    font-size: 12.5px; color: var(--text-2); margin: 10px 2px 12px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 11px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-left: 4px solid #64748b;
+    border-radius: 10px; padding: 13px 14px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .card.st-SURVIVED { border-left-color: #10b981; }
+  .card.st-PARTIAL { border-left-color: #f59e0b; }
+  .card.st-CUT, .card.st-DEAD { border-left-color: #ef4444; }
+  .card.st-POLICY { border-left-color: #64748b; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .proj { font-weight: 700; font-size: 14px; line-height: 1.4; word-break: keep-all; }
+  .badge { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .badge.st-SURVIVED { background: rgba(16,185,129,0.16); color: #34d399; }
+  .badge.st-PARTIAL { background: rgba(245,158,11,0.16); color: #fbbf24; }
+  .badge.st-CUT, .badge.st-DEAD { background: rgba(239,68,68,0.16); color: #f87171; }
+  .badge.st-POLICY { background: rgba(100,116,139,0.2); color: #cbd5e1; }
+  .code { font-family: var(--mono); font-size: 11px; background: var(--elevated); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; color: #93c5fd; margin-left: 4px; }
+  .meta { font-size: 12px; color: var(--text-2); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag-cat { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: rgba(59,130,246,0.15); color: #93c5fd; }
+  .tag-honam { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: rgba(251,113,133,0.16); color: #fda4af; }
+  .nums {
+    display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px;
+    background: var(--elevated); padding: 7px 10px; border-radius: 7px; flex-wrap: wrap;
+  }
+  .summ { font-size: 12.5px; line-height: 1.5; color: var(--text); }
+  .src {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 7px;
+    padding: 7px 9px; font-size: 11.5px; color: var(--text-2); line-height: 1.45;
+  }
+  .actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+  .actions .btn { padding: 4px 9px; font-size: 11.5px; }
+  mark { background: rgba(250,204,21,0.28); color: #fef08a; border-radius: 2px; padding: 0 2px; }
+
+  @media (max-width: 900px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .grid { grid-template-columns: 1fr; }
+    select.sel { max-width: none; flex: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand">Daon 321 · 2027 예산안 결과 전용 검색창 <em>158p 전수 탑재</em></div>
+      <div class="subhead" id="scopeDesc">2027년도 예산안 수정안(158p, 17개 회계 검산 완료) + 기금운용계획안 수정안(64p) + 우리 의원실 177건 전수 생사 판정</div>
+    </div>
+    <div class="nav-links">
+      <button class="btn primary" onclick="downloadCsv()">📥 현재 검색결과 CSV</button>
+      <a class="btn" href="./2027_budget_amendment.json" target="_blank">🧩 원본 구조화 JSON</a>
+      <a class="btn" href="./">🕸️ Daon 321 그래프 뷰</a>
+    </div>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section class="search-panel">
+    <div class="search-row">
+      <div class="search-input-wrap">
+        <input id="qInput" class="search-input" placeholder="사업명, 사업코드(5461-302), 부처, 지역명, 의원실 검색 (공백으로 여러 키워드 AND 검색)…" autofocus />
+        <button id="clearBtn" class="clear-x" onclick="clearSearch()" title="지우기">×</button>
+      </div>
+      <select id="minSel" class="sel" onchange="render()"><option value="">전체 소관 부처</option></select>
+      <select id="reqSel" class="sel" onchange="render()">
+        <option value="">전체 의원실/출처</option>
+        <option value="복지">전진숙(복지위·증액서식)</option>
+        <option value="주철현">주철현 의원실 (여수)</option>
+        <option value="박지원">박지원 의원실 (해남·완도·진도)</option>
+        <option value="이개호">이개호 의원실 (담양·함평·영광·장성)</option>
+        <option value="김문수">김문수 의원실 (순천)</option>
+        <option value="정진욱">정진욱 의원실 (광주 동남갑)</option>
+        <option value="문금주">문금주 의원실 (고흥·보성·장흥·강진)</option>
+      </select>
+      <button class="btn" style="height:44px;" onclick="resetAll()">전체 초기화</button>
+    </div>
+    <div class="quick-row">
+      <span>빠른 검색:</span>
+      <span class="qtag" onclick="quickQ('광주 북구')">광주 북구</span>
+      <span class="qtag" onclick="quickQ('생계급여')">생계급여</span>
+      <span class="qtag" onclick="quickQ('장애인')">장애인</span>
+      <span class="qtag" onclick="quickQ('통합지원')">통합돌봄</span>
+      <span class="qtag" onclick="quickQ('광주군공항')">광주군공항</span>
+      <span class="qtag" onclick="quickQ('여수')">여수</span>
+      <span class="qtag" onclick="quickQ('순천')">순천</span>
+      <span class="qtag" onclick="quickQ('진도')">진도</span>
+      <span class="qtag" onclick="quickQ('완도')">완도</span>
+      <span class="qtag" onclick="quickQ('담양')">담양</span>
+      <span class="qtag" onclick="quickQ('함평')">함평</span>
+      <span class="qtag" onclick="quickQ('강진')">강진</span>
+      <span class="qtag" onclick="quickQ('아시아문화')">아시아문화</span>
+    </div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <div class="status-bar">
+    <div id="resultInfo">데이터 불러오는 중…</div>
+    <div id="totalsBar" style="font-family:var(--mono);font-size:11.5px;color:var(--text-3);"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+let DATA = null;
+let curFilter = 'OFFICE';
+let lastFiltered = [];
+
+const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+function hi(text, terms) {
+  let out = esc(text);
+  if (!terms.length) return out;
+  for (const t of terms) {
+    if (t.length < 2) continue;
+    const re = new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+    out = out.replace(re, '<mark>$1</mark>');
+  }
+  return out;
+}
+
+function matchQuery(it, terms) {
+  if (!terms.length) return true;
+  const hay = `${it.project} ${it.sub} ${it.code} ${it.ministry} ${it.account} ${it.requester} ${it.summary} ${it.source_file} ${it.pdf_quote}`.toLowerCase();
+  const hayNoDash = hay.replace(/-/g, '');
+  return terms.every(t => hay.includes(t) || hayNoDash.includes(t.replace(/-/g, '')));
+}
+
+function matchReqFilter(it, reqVal) {
+  if (!reqVal) return true;
+  const hay = `${it.requester} ${it.source_file} ${it.source_sheet} ${it.ministry}`.toLowerCase();
+  if (reqVal === '복지') return it.category === 'OFFICE' && (hay.includes('복지') || hay.includes('증액서식'));
+  return hay.includes(reqVal.toLowerCase());
+}
+
+function setFilter(f) { curFilter = f; renderChips(); render(); }
+function quickQ(txt) {
+  document.getElementById('qInput').value = txt;
+  curFilter = 'ALL';
+  renderChips();
+  render();
+}
+function clearSearch() { document.getElementById('qInput').value = ''; render(); document.getElementById('qInput').focus(); }
+function resetAll() {
+  document.getElementById('qInput').value = '';
+  document.getElementById('minSel').value = '';
+  document.getElementById('reqSel').value = '';
+  curFilter = 'OFFICE';
+  renderChips();
+  render();
+}
+
+function renderKpis() {
+  const s = DATA.stats || {};
+  document.getElementById('kpis').innerHTML = `
+    <div class="kpi" onclick="setFilter('OFFICE_SURVIVED')"><div class="k">🟢 우리 사업 생존</div><div class="v" style="color:var(--green);">${s.survived}건</div><div class="d">의원실 177건 중 확정 반영</div></div>
+    <div class="kpi" onclick="setFilter('OFFICE_PARTIAL')"><div class="k">🟡 부분생존·확인</div><div class="v" style="color:var(--amber);">${s.partial}건</div><div class="d">총액증액·유사내역 배정확인</div></div>
+    <div class="kpi" onclick="setFilter('OFFICE_DEAD')"><div class="k">🔴 탈락·역감액</div><div class="v" style="color:var(--red);">${(s.dead||0)+(s.cut||0)}건</div><div class="d">탈락 ${s.dead} · 역감액 ${s.cut}</div></div>
+    <div class="kpi" onclick="setFilter('HONAM')"><div class="k">🗺️ 전남·광주·호남</div><div class="v" style="color:#fda4af;">${s.honam_total}건+</div><div class="d">수정안 내 지역 명시 사업</div></div>
+    <div class="kpi" onclick="setFilter('ALL')"><div class="k">📚 수정안 전체 DB</div><div class="v" style="color:#60a5fa;">${(s.total_records||0).toLocaleString()}건</div><div class="d">증액 ${s.budget_add_total} · 감액 ${s.budget_cut_total} · 부대 ${s.budae_total}</div></div>
+  `;
+  const ts = DATA.totals_summary || {};
+  document.getElementById('totalsBar').textContent = `예산총계 ${ts.budget_gov||''} → ${ts.budget_mod||''} (증액 ${ts.budget_add||''} / 감액 ${ts.budget_cut||''})`;
+}
+
+function renderChips() {
+  const s = DATA.stats || {};
+  const list = [
+    ['OFFICE', `🎯 우리 의원실 (${s.office_total})`],
+    ['ALL', `📚 전체 검색 (${(s.total_records||0).toLocaleString()})`],
+    ['OFFICE_SURVIVED', `🟢 생존 (${s.survived})`],
+    ['OFFICE_PARTIAL', `🟡 부분생존·확인 (${s.partial})`],
+    ['OFFICE_DEAD', `🔴 탈락·역감액 (${(s.dead||0)+(s.cut||0)})`],
+    ['BUDGET_ADD', `🏛️ 2027 증액 전수 (${s.budget_add_total})`],
+    ['BUDGET_CUT', `✂️ 2027 감액 전수 (${s.budget_cut_total})`],
+    ['HONAM', `🗺️ 전남·광주·호남`],
+    ['BOKJI', `🏥 보건복지·돌봄`],
+    ['BUDAE', `📌 부대의견 (${s.budae_total})`],
+    ['ETC_CHANGE', `🔄 목·명칭변경 (${s.etc_total})`],
+    ['FUND_PDF', `📄 기금주요 (${s.fund_highlights})`],
+  ];
+  document.getElementById('chips').innerHTML = list.map(([k, lbl]) =>
+    `<button class="chip ${curFilter===k?'active':''}" onclick="setFilter('${k}')">${lbl}</button>`
+  ).join('');
+}
+
+function buildCitation(it) {
+  const pg = it.pdf_page ? ` P${it.pdf_page}` : '';
+  return [
+    `[${it.status_label}] ${it.project}${it.code ? ' (' + it.code + ')' : ''}`,
+    `- 소관/회계: ${it.ministry || '-'} / ${it.account || '-'}`,
+    `- 요구(정부안) → 최종반영: ${it.req_amt || '-'} → ${it.delta_text || '-'}`,
+    `- 판정요약: ${it.summary || '-'}`,
+    `- 출처(수정안): ${it.pdf_source || '-'}${pg}`,
+    `- 출처(시트): ${it.source_file || '-'} [${it.source_sheet || '-'}]`,
+    `- 원문발췌: ${it.pdf_quote || '-'}`,
+  ].join('\n');
+}
+
+function copyCit(id, btn) {
+  const it = DATA.items.find(x => x.id === id);
+  if (!it) return;
+  const txt = buildCitation(it);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => {
+      const old = btn.textContent; btn.textContent = '복사됨 ✓';
+      setTimeout(() => { btn.textContent = old; }, 1400);
+    });
+  } else { prompt('복사하세요:', txt); }
+}
+
+function saveTxt(id) {
+  const it = DATA.items.find(x => x.id === id);
+  if (!it) return;
+  const blob = new Blob([buildCitation(it)], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `예산결과_${(it.code || it.id).replace(/[^a-zA-Z0-9가-힣_-]/g,'_')}.txt`;
+  a.click(); URL.revokeObjectURL(a.href);
+}
+
+function downloadCsv() {
+  const headers = ['ID','구분','판정','소관','회계','사업명','사업코드','의뢰처','요구액/정부안','최종반영','판정요약','PDF페이지','출처'];
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const lines = [headers.map(q).join(',')];
+  for (const it of lastFiltered) {
+    lines.push([it.id, it.category, it.status_label, it.ministry, it.account, it.project, it.code, it.requester, it.req_amt, it.delta_text, it.summary, it.pdf_page || '', it.pdf_source].map(q).join(','));
+  }
+  const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `2027_예산결과_검색_${lastFiltered.length}건.csv`;
+  a.click(); URL.revokeObjectURL(a.href);
+}
+
+function render() {
+  if (!DATA) return;
+  const qRaw = (document.getElementById('qInput').value || '').trim();
+  document.getElementById('clearBtn').style.display = qRaw ? 'block' : 'none';
+  const terms = qRaw.toLowerCase().split(/\s+/).filter(Boolean);
+  const minVal = document.getElementById('minSel').value;
+  const reqVal = document.getElementById('reqSel').value;
+
+  const baseFilter = it => (!minVal || it.ministry === minVal) && matchReqFilter(it, reqVal) && matchQuery(it, terms);
+  let rows = DATA.items.filter(it => {
+    if (!baseFilter(it)) return false;
+    if (curFilter === 'OFFICE') return it.category === 'OFFICE';
+    if (curFilter === 'OFFICE_SURVIVED') return it.category === 'OFFICE' && it.status === 'SURVIVED';
+    if (curFilter === 'OFFICE_PARTIAL') return it.category === 'OFFICE' && it.status === 'PARTIAL';
+    if (curFilter === 'OFFICE_DEAD') return it.category === 'OFFICE' && (it.status === 'DEAD' || it.status === 'CUT');
+    if (curFilter === 'BUDGET_ADD') return it.category === 'BUDGET_ADD';
+    if (curFilter === 'BUDGET_CUT') return it.category === 'BUDGET_CUT';
+    if (curFilter === 'HONAM') return !!it.is_honam;
+    if (curFilter === 'BOKJI') return !!it.is_bokji;
+    if (curFilter === 'BUDAE') return it.category === 'BUDAE';
+    if (curFilter === 'ETC_CHANGE') return it.category === 'ETC_CHANGE';
+    if (curFilter === 'FUND_PDF') return it.category === 'FUND_PDF';
+    return true;
+  });
+
+  let extraMsg = '';
+  if (terms.length > 0 && curFilter === 'OFFICE') {
+    const allHits = DATA.items.filter(baseFilter).length;
+    if (rows.length === 0 && allHits > 0) {
+      rows = DATA.items.filter(baseFilter);
+      extraMsg = ` · 의원실 177건 시트에 없어 <b>2027 수정안 전체(${allHits}건)</b>에서 자동 검색됨`;
+    } else if (allHits > rows.length) {
+      extraMsg = ` · <a href="#" style="color:#60a5fa;" onclick="setFilter('ALL');return false;">전체 DB 매칭 ${allHits}건 보기 →</a>`;
+    }
+  }
+
+  const rank = it => it.category === 'OFFICE' ? (it.status === 'SURVIVED' ? 0 : (it.status === 'CUT' ? 1 : (it.status === 'PARTIAL' ? 2 : 3))) : (it.category === 'BUDGET_ADD' ? 4 : (it.category === 'BUDGET_CUT' ? 5 : (it.category === 'BUDAE' ? 6 : 7)));
+  rows.sort((a, b) => rank(a) - rank(b));
+  lastFiltered = rows;
+
+  const shown = rows.slice(0, 120);
+  document.getElementById('resultInfo').innerHTML = `검색 결과 <b>${rows.length.toLocaleString()}건</b>${rows.length > 120 ? ' (상위 120건 표시 — 검색어·부처로 좁히거나 CSV 다운로드)' : ''}${extraMsg}`;
+
+  if (!shown.length) {
+    document.getElementById('grid').innerHTML = `<div class="card" style="grid-column:1/-1;color:var(--text-2);">일치하는 사업이 없습니다. 필터를 <b>📚 전체 검색</b>으로 바꾸거나 키워드를 줄여 검색해 보세요.</div>`;
+    return;
+  }
+
+  const catLabel = { OFFICE: '의원실요구', BUDGET_ADD: '수정안 증액', BUDGET_CUT: '수정안 감액', BUDAE: '부대의견', ETC_CHANGE: '항목·명칭변경', FUND_PDF: '기금주요' };
+  document.getElementById('grid').innerHTML = shown.map(it => `
+    <div class="card st-${it.status}">
+      <div class="card-head">
+        <div class="proj">${hi(it.project, terms)}${it.code ? `<span class="code">${esc(it.code)}</span>` : ''}</div>
+        <span class="badge st-${it.status}">${esc(it.status_label)}</span>
+      </div>
+      <div class="meta">
+        <span class="tag-cat">${catLabel[it.category] || it.category}</span>
+        ${it.is_honam ? '<span class="tag-honam">전남·광주</span>' : ''}
+        <span><b>${hi(it.ministry || '-', terms)}</b></span> · <span>${esc(it.account || '-')}</span> · <span>${hi(it.requester || '-', terms)}</span>
+      </div>
+      <div class="nums">
+        <span style="color:var(--text-2);">${it.category==='OFFICE'?'요구':'정부안'}: <b style="color:var(--text);">${esc(it.req_amt || '-')}</b></span>
+        <span style="color:var(--text-2);">최종: <b style="color:${it.status==='SURVIVED'?'var(--green)':(it.status==='CUT'||it.status==='DEAD'?'var(--red)':'var(--amber)')};">${esc(it.delta_text || '-')}</b></span>
+      </div>
+      <div class="summ">${hi(it.summary, terms)}</div>
+      <div class="src">
+        <div><b>📎 출처:</b> ${esc(it.source_file)} [${esc(it.source_sheet)}]${it.pdf_page ? ` <b>· 원문 P${it.pdf_page}</b>` : ''}</div>
+        <div style="margin-top:3px;color:var(--text-3);">${hi(it.pdf_quote, terms)}</div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" onclick="copyCit('${it.id}', this)">📋 출처 포함 복사</button>
+        <button class="btn" onclick="saveTxt('${it.id}')">📎 출처 .txt 저장</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('qInput').addEventListener('input', render);
+
+fetch('./budget_audit_2027.json?v=20261202_2210')
+  .then(r => r.json())
+  .then(d => {
+    DATA = d;
+    document.getElementById('scopeDesc').textContent = `${d.pdf_scope} · 업데이트 ${d.updated_at}`;
+    const mins = Array.from(new Set(d.items.map(x => x.ministry).filter(Boolean))).sort();
+    document.getElementById('minSel').innerHTML = `<option value="">전체 소관 부처 (${mins.length})</option>` + mins.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+    renderKpis();
+    renderChips();
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) { document.getElementById('qInput').value = q; curFilter = 'ALL'; renderChips(); }
+    render();
+  })
+  .catch(err => {
+    document.getElementById('resultInfo').textContent = '데이터 로딩 오류: ' + err;
+  });
+</script>
+</body>
+</html>
