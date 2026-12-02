@@ -189,16 +189,37 @@
   .kpi-s { font-size: 0.72rem; color: var(--fg-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .kpi-v { font-family: var(--mono); font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-  /* PC Search & Filter Panel (Sweet spot between v7.9 and v8.0) */
+  /* PC Search & Filter Panel — auto-minimizes on scroll down, restores on scroll up */
   .search-panel {
     background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
     padding: 14px 16px; margin-bottom: 12px; box-shadow: var(--shadow-md);
     position: sticky; top: 8px; z-index: 30;
+    transition: padding 180ms var(--ease), border-radius 180ms var(--ease), box-shadow 180ms var(--ease);
   }
   .search-grid {
     display: grid; grid-template-columns: minmax(300px, 2.2fr) minmax(175px, 0.8fr) minmax(190px, 0.85fr) minmax(145px, 0.6fr) auto;
     gap: 10px; align-items: end;
   }
+  .expand-btn { display: none; }
+
+  /* Minimized compact state when scrolling down */
+  .search-panel.compact {
+    padding: 7px 12px; border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+  }
+  .search-panel.compact .search-grid {
+    grid-template-columns: minmax(220px, 1fr) auto;
+    gap: 8px; align-items: center;
+  }
+  .search-panel.compact .fld label,
+  .search-panel.compact .fld:not(.fld-search),
+  .search-panel.compact .filter-strip,
+  .search-panel.compact .reset-btn { display: none; }
+  .search-panel.compact .search-inp { height: 34px; font-size: 0.84rem; padding: 0 34px 0 32px; }
+  .search-panel.compact .inp-ic { left: 10px; }
+  .search-panel.compact .clear-x { width: 28px; height: 28px; }
+  .search-panel.compact .expand-btn { display: inline-flex; min-height: 34px; height: 34px; padding: 0 11px; font-size: 0.78rem; }
+
   .fld { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .fld label {
     font-size: 0.74rem; font-weight: 700; color: var(--fg-2);
@@ -228,19 +249,7 @@
     font-family: inherit; font-size: 0.85rem; cursor: pointer;
   }
 
-  /* Quick tags + Document tabs + Pass/Fail pills */
-  .quick-strip {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-    margin-top: 10px;
-  }
-  .qlbl { font-size: 0.74rem; font-weight: 700; color: var(--fg-3); margin-right: 2px; }
-  .qtag {
-    min-height: 28px; padding: 0 9px; border-radius: 6px;
-    border: 1px solid var(--border-soft); background: var(--muted); color: var(--fg-2);
-    font-family: inherit; font-size: 0.75rem; font-weight: 500; cursor: pointer; white-space: nowrap;
-  }
-  .qtag:hover { background: var(--accent-bg); border-color: var(--accent-bd); color: var(--accent-fg); }
-
+  /* Document tabs + Pass/Fail pills */
   .filter-strip {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
     gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-soft);
@@ -467,7 +476,7 @@
 
   <section class="kpi-row" id="kpiRow" aria-label="핵심 집계 요약"></section>
 
-  <section class="search-panel" aria-label="검색 및 필터">
+  <section class="search-panel" id="searchPanel" aria-label="검색 및 필터">
     <div class="search-grid">
       <div class="fld fld-search">
         <label for="qInput">
@@ -516,24 +525,11 @@
         </select>
       </div>
 
-      <button type="button" class="btn" style="height:42px;" onclick="resetAll()">초기화</button>
-    </div>
-
-    <div class="quick-strip" aria-label="빠른 검색 태그">
-      <span class="qlbl">빠른 검색:</span>
-      <button type="button" class="qtag" onclick="quickQ('광주 북구')">광주 북구</button>
-      <button type="button" class="qtag" onclick="quickQ('생계급여')">생계급여</button>
-      <button type="button" class="qtag" onclick="quickQ('장애인')">장애인</button>
-      <button type="button" class="qtag" onclick="quickQ('통합지원')">통합돌봄</button>
-      <button type="button" class="qtag" onclick="quickQ('광주군공항')">광주군공항</button>
-      <button type="button" class="qtag" onclick="quickQ('여수')">여수</button>
-      <button type="button" class="qtag" onclick="quickQ('순천')">순천</button>
-      <button type="button" class="qtag" onclick="quickQ('진도')">진도</button>
-      <button type="button" class="qtag" onclick="quickQ('완도')">완도</button>
-      <button type="button" class="qtag" onclick="quickQ('담양')">담양</button>
-      <button type="button" class="qtag" onclick="quickQ('함평')">함평</button>
-      <button type="button" class="qtag" onclick="quickQ('강진')">강진</button>
-      <button type="button" class="qtag" onclick="quickQ('우주항공청')">BTL 우주청</button>
+      <button type="button" class="btn reset-btn" style="height:42px;" onclick="resetAll()">초기화</button>
+      <button type="button" class="btn expand-btn" onclick="setCompactBar(false)">
+        <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        <span>필터 펼치기</span>
+      </button>
     </div>
 
     <div class="filter-strip">
@@ -658,13 +654,6 @@ function setView(v) {
   document.getElementById('vTable').setAttribute('aria-pressed', String(v === 'table'));
   document.getElementById('vCard').setAttribute('aria-pressed', String(v === 'card'));
   render();
-}
-function quickQ(txt) {
-  document.getElementById('qInput').value = txt;
-  curGroup = 'ALL';
-  curPF = 'ALL';
-  pageLimit = 100;
-  renderKpis(); renderTabs(); render();
 }
 function clearSearch() { document.getElementById('qInput').value = ''; resetPageAndRender(); document.getElementById('qInput').focus(); }
 function resetAll() {
@@ -1004,12 +993,52 @@ function downloadXlsx() {
   }
 }
 
+// Auto-minimize sticky search bar on downward scroll, restore on upward scroll
+let lastScrollY = window.scrollY || 0;
+let compactLockUntil = 0;
+let scrollTicking = false;
+function setCompactBar(on) {
+  const panel = document.getElementById('searchPanel');
+  if (!panel) return;
+  const isNow = panel.classList.contains('compact');
+  if (isNow === on) return;
+  if (on && document.activeElement && panel.contains(document.activeElement)) {
+    document.activeElement.blur();
+  }
+  panel.classList.toggle('compact', on);
+  compactLockUntil = Date.now() + 220;
+  lastScrollY = window.scrollY || 0;
+}
+window.addEventListener('scroll', () => {
+  if (scrollTicking) return;
+  scrollTicking = true;
+  requestAnimationFrame(() => {
+    scrollTicking = false;
+    const y = window.scrollY || 0;
+    if (Date.now() < compactLockUntil) { lastScrollY = y; return; }
+    if (y <= 100) {
+      setCompactBar(false);
+    } else if (y - lastScrollY >= 20 && y > 180) {
+      // Only shrink if user is not currently typing in a select/filter
+      const panel = document.getElementById('searchPanel');
+      if (!panel || !panel.contains(document.activeElement) || document.activeElement.id === 'qInput') {
+        setCompactBar(true);
+      }
+    } else if (lastScrollY - y >= 18) {
+      setCompactBar(false);
+    }
+    lastScrollY = y;
+  });
+}, { passive: true });
+document.getElementById('searchPanel').addEventListener('focusin', () => setCompactBar(false));
+
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (document.getElementById('hwpModal').classList.contains('open')) closeModal();
     else if (document.getElementById('qInput').value) clearSearch();
   } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
     e.preventDefault();
+    setCompactBar(false);
     document.getElementById('qInput').focus();
   }
 });
