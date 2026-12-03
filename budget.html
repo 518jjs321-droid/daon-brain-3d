@@ -612,7 +612,7 @@ let curPF = 'ALL';         // ALL | PASS | PARTIAL | FAIL | HONAM
 let viewMode = window.innerWidth <= 920 ? 'card' : 'table';
 let pageLimit = 100;
 let lastRows = [];
-let modalState = { prefix: 'b', page: 1, maxPage: 158, y: 50, zoom: 0, item: null, origPage: 1 };
+let modalState = { prefix: 'b', page: 1, maxPage: 158, y: 50, h: null, zoom: 0, item: null, origPage: 1 };
 let toastT = null;
 
 const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -870,9 +870,15 @@ function openHwp(id) {
   if (!it || !it.hwp_img) return;
   const m = it.hwp_img.match(/^([bft])_(\d{3})\.webp$/);
   const pfx = m ? m[1] : 'b';
-  const maxP = pfx === 'f' ? 64 : (pfx === 't' ? 1 : 158);
+  const pc = DATA.page_counts || { b: 158, f: 64, t: 1 };
+  const maxP = pc[pfx] || (pfx === 'f' ? 64 : (pfx === 't' ? 1 : 158));
   const pg = m ? parseInt(m[2], 10) : (it.pdf_page || 1);
-  modalState = { prefix: pfx, page: pg, maxPage: maxP, y: it.hwp_y != null ? it.hwp_y : 50, zoom: 0, item: it, origPage: pg };
+  modalState = {
+    prefix: pfx, page: pg, maxPage: maxP,
+    y: it.hwp_y != null ? it.hwp_y : 50,
+    h: it.hwp_h != null ? it.hwp_h : null,
+    zoom: 0, item: it, origPage: pg
+  };
   updateModalView();
   document.getElementById('hwpModal').classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -883,7 +889,7 @@ function updateModalView() {
   const fnameDoc = s.prefix === 'f'
     ? '2027년도 기금운용계획안_본회의수정안.hwp'
     : (s.prefix === 't' ? '2027년도 BTL 한도액안_본회의 수정안.hwpx' : '2027년도 예산안_본회의수정안_수정.hwp');
-  const url = `./hwp_img/${s.prefix}_${String(s.page).padStart(3, '0')}.webp`;
+  const url = `./hwp_img/${s.prefix}_${String(s.page).padStart(3, '0')}.webp?v=20261203_2025`;
   document.getElementById('mTitleTxt').textContent = `${fnameDoc} · P.${s.page} / ${s.maxPage}`;
   document.getElementById('mQuoteTxt').innerHTML = `<strong>${esc(s.item.project)}</strong> — ${esc(s.item.pdf_quote || s.item.summary)}`;
   document.getElementById('prevPgBtn').disabled = s.page <= 1;
@@ -895,6 +901,13 @@ function updateModalView() {
   if (s.page === s.origPage && s.y != null) {
     hiEl.style.display = 'block';
     hiEl.style.top = s.y + '%';
+    if (s.h != null) {
+      hiEl.style.height = s.h + '%';
+      hiEl.style.transform = 'none';
+    } else {
+      hiEl.style.height = '6.5%';
+      hiEl.style.transform = 'translateY(-50%)';
+    }
   } else {
     hiEl.style.display = 'none';
   }
@@ -906,7 +919,8 @@ function scrollToHighlight() {
   const body = document.getElementById('modalBody');
   const stage = document.getElementById('imgStage');
   if (s.page === s.origPage && s.y != null) {
-    body.scrollTop = Math.max(0, (stage.scrollHeight * s.y / 100) - (body.clientHeight * 0.42));
+    const yMid = s.h != null ? (s.y + s.h / 2) : s.y;
+    body.scrollTop = Math.max(0, (stage.scrollHeight * yMid / 100) - (body.clientHeight * 0.42));
   } else {
     body.scrollTop = 0;
   }
@@ -1061,7 +1075,7 @@ try {
 document.getElementById('vTable').setAttribute('aria-pressed', String(viewMode === 'table'));
 document.getElementById('vCard').setAttribute('aria-pressed', String(viewMode === 'card'));
 
-fetch('./budget_simple_2027.json?v=20261203_1720')
+fetch('./budget_simple_2027.json?v=20261203_2025')
   .then(r => r.json())
   .then(d => {
     DATA = d;
