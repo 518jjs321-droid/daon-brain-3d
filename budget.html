@@ -679,7 +679,7 @@ function renderKpis() {
   const s = DATA.stats || {};
   const deadCut = (s.dead || 0) + (s.cut || 0);
   const tiles = [
-    { g: 'PROPOSED', p: 'PASS', t: '우리 사업 합격(반영)', s: '제안 177건 중 확정 반영', v: `${s.survived}건`, col: 'var(--pass-fg)' },
+    { g: 'PROPOSED', p: 'PASS', t: '우리 사업 합격(반영)', s: `제안 ${s.office_total}건 중 확정 반영`, v: `${s.survived}건`, col: 'var(--pass-fg)' },
     { g: 'PROPOSED', p: 'PARTIAL', t: '일부반영 · 확인필요', s: '총액증액·세부배정 확인', v: `${s.partial}건`, col: 'var(--partial-fg)' },
     { g: 'PROPOSED', p: 'FAIL', t: '탈락 · 역감액', s: `탈락 ${s.dead}건 · 역감액 ${s.cut}건`, v: `${deadCut}건`, col: 'var(--fail-fg)' },
     { g: 'ALL', p: 'HONAM', t: '전남 · 광주 · 호남', s: '최종 수정안 지역 명시 사업', v: `${s.honam_total}건+`, col: 'var(--honam-fg)' },
@@ -1061,7 +1061,7 @@ try {
 document.getElementById('vTable').setAttribute('aria-pressed', String(viewMode === 'table'));
 document.getElementById('vCard').setAttribute('aria-pressed', String(viewMode === 'card'));
 
-fetch('./budget_simple_2027.json?v=20261202_2300')
+fetch('./budget_simple_2027.json?v=20261203_1720')
   .then(r => r.json())
   .then(d => {
     DATA = d;
